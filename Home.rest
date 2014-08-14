@@ -1,0 +1,18 @@
+Welcome to the riv.vim wiki!
+
+.. image:: https://github.com/Rykka/riv.vim/blob/master/intro.gif
+
+For a Quickstart with riv.vim, read https://github.com/Rykka/riv.vim/wiki/0.-QuickStart
+
+Read instruction__ to get the detailed usage of riv.vim.
+
+__ https://github.com/Rykka/riv.vim/wiki/1.-Instruction
+
+Read Primer__ to get basic view of rst.
+
+__ https://github.com/Rykka/riv.vim/wiki/2.-A-ReStructuredText-Primer
+
+Read Specification__ and Directives__ to get a better known for rst.
+
+__ https://github.com/Rykka/riv.vim/wiki/3.---reStructuredText-Markup-Specification
+__ https://github.com/Rykka/riv.vim/wiki/4.-Directives
