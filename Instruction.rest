@@ -1,1897 +1,1880 @@
-=============================
- reStructuredText Directives
-=============================
-:Author: David Goodger
-:Contact: docutils-develop@lists.sourceforge.net
-:Revision: $Revision: 7643 $
-:Date: $Date: 2013-03-27 16:54:05 +0000 (Wed, 27 Mar 2013) $
-:Copyright: This document has been placed in the public domain.
-
-.. contents::
-
-This document describes the directives implemented in the reference
-reStructuredText parser.
-
-Directives have the following syntax::
-
-    +-------+-------------------------------+
-    | ".. " | directive type "::" directive |
-    +-------+ block                         |
-            |                               |
-            +-------------------------------+
-
-Directives begin with an explicit markup start (two periods and a
-space), followed by the directive type and two colons (collectively,
-the "directive marker").  The directive block begins immediately after
-the directive marker, and includes all subsequent indented lines.  The
-directive block is divided into arguments, options (a field list), and
-content (in that order), any of which may appear.  See the Directives_
-section in the `reStructuredText Markup Specification`_ for syntax
-details.
-
-Descriptions below list "doctree elements" (document tree element
-names; XML DTD generic identifiers) corresponding to individual
-directives.  For details on the hierarchy of elements, please see `The
-Docutils Document Tree`_ and the `Docutils Generic DTD`_ XML document
-type definition.  For directive implementation details, see `Creating
-reStructuredText Directives`_.
-
-.. _Directives: restructuredtext.html#directives
-.. _reStructuredText Markup Specification: restructuredtext.html
-.. _The Docutils Document Tree: ../doctree.html
-.. _Docutils Generic DTD: ../docutils.dtd
-.. _Creating reStructuredText Directives:
-   ../../howto/rst-directives.html
-
-
--------------
- Admonitions
--------------
-
-.. _attention:
-.. _caution:
-.. _danger:
-.. _error:
-.. _hint:
-.. _important:
-.. _note:
-.. _tip:
-.. _warning:
-
-Specific Admonitions
-====================
-
-:Directive Types: "attention", "caution", "danger", "error", "hint",
-                  "important", "note", "tip", "warning", "admonition"
-:Doctree Elements: attention, caution, danger, error, hint, important,
-                   note, tip, warning, admonition_, title
-:Directive Arguments: None.
-:Directive Options: `:class:`_, `:name:`_
-:Directive Content: Interpreted as body elements.
-
-Admonitions are specially marked "topics" that can appear anywhere an
-ordinary body element can.  They contain arbitrary body elements.
-Typically, an admonition is rendered as an offset block in a document,
-sometimes outlined or shaded, with a title matching the admonition
-type.  For example::
-
-    .. DANGER::
-       Beware killer rabbits!
-
-This directive might be rendered something like this::
-
-    +------------------------+
-    |        !DANGER!        |
-    |                        |
-    | Beware killer rabbits! |
-    +------------------------+
-
-The following admonition directives have been implemented:
-
-- attention
-- caution
-- danger
-- error
-- hint
-- important
-- note
-- tip
-- warning
-
-Any text immediately following the directive indicator (on the same
-line and/or indented on following lines) is interpreted as a directive
-block and is parsed for normal body elements.  For example, the
-following "note" admonition directive contains one paragraph and a
-bullet list consisting of two list items::
+################
+Riv: Instruction
+################
 
-    .. note:: This is a note admonition.
-       This is the second line of the first paragraph.
+:Author: Rykka G.F
+:Update: 2014-08-09
+:Version: 0.77 
+:Github: https://github.com/Rykka/riv.vim
 
-       - The note contains all indented body elements
-         following.
-       - It includes this bullet list.
+* _`Index`:
 
+  * 1 Instructions_ : Detailed Instructions
 
-Generic Admonition
-==================
+    * 1.1 Vim_ : Vim Improved Feature
 
-:Directive Type: "admonition"
-:Doctree Elements: admonition_, title
-:Directive Arguments: One, required (admonition title)
-:Directive Options: Possible, see below.
-:Directive Content: Interpreted as body elements.
+      * 1.1.1 Folding_ : Overview the structure. 
+      * 1.1.2 Syntax_ : Extra highlighting.
+      * 1.1.3 Indent_ : Smarter indent. 
+      * 1.1.4 Insert_ : Speed up the input!
 
-This is a generic, titled admonition.  The title may be anything the
-author desires.
+    * 1.2 RST_ : Better RST Supporting
 
-The author-supplied title is also used as a `"classes"`_ attribute value
-after being converted into a valid identifier form (down-cased;
-non-alphanumeric characters converted to single hyphens; "admonition-"
-prefixed).  For example, this admonition::
+      * 1.2.1 Sections_ : Easy create, easy view.
+      * 1.2.2 Lists_ : Auto numbered, auto leveled and auto indented.
+      * 1.2.3 Links_ : Jumping and Highlighting.
+      * 1.2.4 Table_ : Auto formatted. 
+      * 1.2.5 Publish_ : Convert to html/xml/latex/odt...
 
-    .. admonition:: And, by the way...
+    * 1.3 Riv_ : Management by Riv
 
-       You can make up your own admonition too.
+      * 1.3.1 Sphinx_ :  Working with Sphinx.
+      * 1.3.2 Project_ : A workspace for your documents.
+      * 1.3.3 File_ : Link local file in the document.
+      * 1.3.4 Scratch_ : Writing notes and diaries.
+      * 1.3.5 Todos_ : Keep track of todo things.
+      * 1.3.6 Helpers_ : Help work with document/project.
 
-becomes the following document tree (pseudo-XML)::
+  * 2 Appendix_ : Extra Infomations
 
-    <document source="test data">
-        <admonition classes="admonition-and-by-the-way">
-            <title>
-                And, by the way...
-            <paragraph>
-                You can make up your own admonition too.
+    * 2.1 Commands_ : Commands and Mappings.
+    * 2.2 Options_ : Options and Settings.
 
-The `common options`_ are recognized:
+Instructions
+============
 
-``class`` : text
-    Overrides the computed `"classes"`_ attribute value.
+This is the detailed Instruction for Riv.
 
-``name`` : text
-  Add `text` to the `"names"`_ attribute of the admonition element.
+To View the Riv Intro , Use `:RivIntro`_
 
+Vim
+---
+Following features are improved with vim built-in one.
 
---------
- Images
---------
+Folding 
+~~~~~~~~
 
-There are two image directives: "image" and "figure".
+**Folding** is a vim feature.
 
+It shows a range of lines as a single line.
+Thus you can get a better overview of the document structures.
 
-Image
-=====
+And you can operate the folded lines with one line actions, 
+like: select(V), copy(yy), paste(p) ... Etc.
 
-:Directive Type: "image"
-:Doctree Element: image_
-:Directive Arguments: One, required (image URI).
-:Directive Options: Possible.
-:Directive Content: None.
+See ``:h folding`` for more infos.
 
-An "image" is a simple picture::
+With Riv, Sections, lists, and blocks are folded automatically,
+And extra infos are provided.
 
-    .. image:: picture.png
+* Commands:
 
-Inline images can be defined with an "image" directive in a `substitution
-definition`_
+  **Normal Mode**
 
-The URI for the image source file is specified in the directive
-argument.  As with hyperlink targets, the image URI may begin on the
-same line as the explicit markup start and target name, or it may
-begin in an indented text block immediately following, with no
-intervening blank lines.  If there are multiple lines in the link
-block, they are stripped of leading and trailing whitespace and joined
-together.
+  These 'z' folding commands can be used.
+  Like 'zo' 'zc' ...
 
-Optionally, the image link block may contain a flat field list, the
-_`image options`.  For example::
+  Also extra commands are provided.
 
-    .. image:: picture.jpeg
-       :height: 100px
-       :width: 200 px
-       :scale: 50 %
-       :alt: alternate text
-       :align: right
+  + Open/Close Folding: ``zo``, ``zc``, ``zM``, ``zR``
+  + Update Folding: ``zx``
 
-The following options are recognized:
+    And foldings will be auto updated whilst writing buffer to file, ``:write`` or ``:update``.
 
-``alt`` : text
-    Alternate text: a short description of the image, displayed by
-    applications that cannot display images, or spoken by applications
-    for visually impaired users.
+    You can disable it by setting '`g:riv_fold_auto_update`_' to 0.
 
-``height`` : `length`_
-    The desired height of the image.
-    Used to reserve space or scale the image vertically.  When the "scale"
-    option is also specified, they are combined.  For example, a height of
-    200px and a scale of 50 is equivalent to a height of 100px with no scale.
+    :NOTE: When you write to a file without updating folding,
+           Previous folding structure of the document will be breaked. 
+           Manual updating is needed.
 
-``width`` : `length`_ or `percentage`_ of the current line width
-    The width of the image.
-    Used to reserve space or scale the image horizontally.  As with "height"
-    above, when the "scale" option is also specified, they are combined.
+           So use it with caution.
+    :NOTE: When document's folding stucked, you can use `:RivReload`_ or ``<C-E>t``` 
+           to reload document and the folding.
 
-    .. _length: restructuredtext.html#length-units
-    .. _percentage: restructuredtext.html#percentage-units
-
-``scale`` : integer percentage (the "%" symbol is optional)
-    The uniform scaling factor of the image.  The default is "100Â %", i.e.
-    no scaling.
-
-    If no "height" or "width" options are specified, the `Python Imaging
-    Library`_ (PIL) may be used to determine them, if it is installed and
-    the image file is available.
-
-``align`` : "top", "middle", "bottom", "left", "center", or "right"
-    The alignment of the image, equivalent to the HTML ``<img>`` tag's
-    "align" attribute.  The values "top", "middle", and "bottom"
-    control an image's vertical alignment (relative to the text
-    baseline); they are only useful for inline images (substitutions).
-    The values "left", "center", and "right" control an image's
-    horizontal alignment, allowing the image to float and have the
-    text flow around it.  The specific behavior depends upon the
-    browser or rendering software used.
-
-``target`` : text (URI or reference name)
-    Makes the image into a hyperlink reference ("clickable").  The
-    option argument may be a URI (relative or absolute), or a
-    `reference name`_ with underscore suffix (e.g. ```a name`_``).
-
-and the common options `:class:`_ and `:name:`_.
-
-.. _substitution definition: restructuredtext.html#substitution-definitions
-
-
-Figure
-======
-
-:Directive Type: "figure"
-:Doctree Elements: figure_, image_, caption_, legend_
-:Directive Arguments: One, required (image URI).
-:Directive Options: Possible.
-:Directive Content: Interpreted as the figure caption and an optional
-                    legend.
-
-A "figure" consists of image_ data (including `image options`_), an optional
-caption (a single paragraph), and an optional legend (arbitrary body
-elements). For page-based output media, figures might float to a different
-position if this helps the page layout.
-::
-
-    .. figure:: picture.png
-       :scale: 50 %
-       :alt: map to buried treasure
+  + Toggle Folding: ``za``, ``zA``...
 
-       This is the caption of the figure (a simple paragraph).
+    You can define your own mappings for folding in your vimrc,
+    I use ``<Space><Space>`` to toggle folding::
 
-       The legend consists of all elements after the caption.  In this
-       case, the legend consists of this paragraph and the following
-       table:
+        nno <silent> <Space><Space> @=(foldclosed('.')>0?'zv':'zc')<CR>
 
-       +-----------------------+-----------------------+
-       | Symbol                | Meaning               |
-       +=======================+=======================+
-       | .. image:: tent.png   | Campground            |
-       +-----------------------+-----------------------+
-       | .. image:: waves.png  | Lake                  |
-       +-----------------------+-----------------------+
-       | .. image:: peak.png   | Mountain              |
-       +-----------------------+-----------------------+
-
-There must be blank lines before the caption paragraph and before the
-legend.  To specify a legend without a caption, use an empty comment
-("..") in place of the caption.
-
-The "figure" directive supports all of the options of the "image"
-directive (see `image options`_ above). These options (except
-"align") are passed on to the contained image.
-
-``align`` : "left", "center", or "right"
-    The horizontal alignment of the figure, allowing the image to
-    float and have the text flow around it.  The specific behavior
-    depends upon the browser or rendering software used.
-
-In addition, the following options are recognized:
-
-``figwidth`` : "image", length_, or percentage_ of current line width
-    The width of the figure.
-    Limits the horizontal space used by the figure.
-    A special value of "image" is allowed, in which case the
-    included image's actual width is used (requires the `Python Imaging
-    Library`_). If the image file is not found or the required software is
-    unavailable, this option is ignored.
 
-    Sets the "width" attribute of the "figure" doctree element.
+  + Toggle folding with Cursor.
 
-    This option does not scale the included image; use the "width"
-    `image`_ option for that. ::
+    Pressing ``<Enter>`` or double clicking on folded lines 
+    will open the fold. Like ``zo``
 
-        +---------------------------+
-        |        figure             |
-        |                           |
-        |<------ figwidth --------->|
-        |                           |
-        |  +---------------------+  |
-        |  |     image           |  |
-        |  |                     |  |
-        |  |<--- width --------->|  |
-        |  +---------------------+  |
-        |                           |
-        |The figure's caption should|
-        |wrap at this width.        |
-        +---------------------------+
+    Pressing ``<Enter>`` or double clicking on section heading
+    will close the fold of the section. Like ``zc``
 
-``figclass`` : text
-    Set a `"classes"`_ attribute value on the figure element.  See the
-    class_ directive below.
+* Extra Infos:
 
-.. _Python Imaging Library: http://www.pythonware.com/products/pil/
+  Some extra info of folded lines will be shown at the first line.
+  And the number of folded lines will be shown. 
+  
+  + Folded Sections_ will show it's section number.
+  + Folded Todos_ will show the Todo progress in percentage.
+  + Folded Table_ will show number of rows and columns.
+  + '`g:riv_fold_info_pos`_' can be used to change info's position.
+  
+* Extra Options:
 
+  + To show the blank lines in the end of a folding, use '`g:riv_fold_blank`_'.
+  + For large files. Calculate folding may cost time. 
+    So there are some options about it.
 
----------------
- Body Elements
----------------
+    - '`g:riv_fold_level`_' set which structures to be fold. 
+    - '`g:riv_auto_fold_force`_', '`g:riv_auto_fold1_lines`_', '`g:riv_auto_fold2_lines`_'
+      reducing fold level when editing large files.
+    
+  + To open some of the fold when entering a file . 
+    You can use ``:set fdls=1`` or use ``modeline`` for some files::
 
-Topic
-=====
+     ..  vim: fdls=0 :
 
-:Directive Type: "topic"
-:Doctree Element: topic_
-:Directive Arguments: 1, required (topic title).
-:Directive Options: `:class:`_, `:name:`_
-:Directive Content: Interpreted as the topic body.
+Syntax
+~~~~~~
 
-A topic is like a block quote with a title, or a self-contained
-section with no subsections.  Use the "topic" directive to indicate a
-self-contained idea that is separate from the flow of the document.
-Topics may occur anywhere a section or transition may occur.  Body
-elements and topics may not contain nested topics.
+Improved highlights for syntax items.
 
-The directive's sole argument is interpreted as the topic title; the
-next line must be blank.  All subsequent lines make up the topic body,
-interpreted as body elements.  For example::
+*  File_ Link are highlighted. 
 
-    .. topic:: Topic Title
+   - normal style: ``xxx.rst_``
+   - extension style: ``xxx.rst xxx.vim``
+   - moinmoin style: ``[[xxx]] [[xxx.vim]]``
+   - Sphinx style: ``:doc:`xxx` :download:`xxx.vim```
 
-        Subsequent indented lines comprise
-        the body of the topic, and are
-        interpreted as body elements.
+*  Todos_ Item are highlighted.
+*  You can use ``:set spell`` for spell checking,
+   and ``spell`` is on in Literal-Block.
 
 
-Sidebar
-=======
+Code Highlighting
+"""""""""""""""""
 
-:Directive Type: "sidebar"
-:Doctree Element: sidebar_
-:Directive Arguments: One, required (sidebar title).
-:Directive Options: Possible (see below).
-:Directive Content: Interpreted as the sidebar body.
+For the ``code`` directives (also ``sourcecode`` and ``code-block``). 
+Syntax highlighting of Specified languages are on ::
+ 
+  .. code:: python
+     
+      # python highlighting
+      # github does not support syntax highlighting rendering for rst file yet.
+      x = [0 for i in range(100)]
 
-Sidebars are like miniature, parallel documents that occur inside
-other documents, providing related or reference material.  A sidebar
-is typically offset by a border and "floats" to the side of the page;
-the document's main text may flow around it.  Sidebars can also be
-likened to super-footnotes; their content is outside of the flow of
-the document's main text.
+There are code block indicator for every code directives,
+It's first column of the line in code block are highlighted to 
+indicate it's a code block.
 
-Sidebars may occur anywhere a section or transition may occur.  Body
-elements (including sidebars) may not contain nested sidebars.
+You can disable it by setting `g:riv_code_indicator`_ to 0.
 
-The directive's sole argument is interpreted as the sidebar title,
-which may be followed by a subtitle option (see below); the next line
-must be blank.  All subsequent lines make up the sidebar body,
-interpreted as body elements.  For example::
 
-    .. sidebar:: Sidebar Title
-       :subtitle: Optional Sidebar Subtitle
+The ``highlights`` directives in Sphinx_ could also be used to
+highlight big block of codes. ::
 
-       Subsequent indented lines comprise
-       the body of the sidebar, and are
-       interpreted as body elements.
+  .. highlights:: python
 
-The following options are recognized:
+  x = [0 for i in range(100)]
 
-``subtitle`` : text
-    The sidebar's subtitle.
+  .. highlights::
+    
 
-and the common options `:class:`_ and `:name:`_.
+* Use '`g:riv_highlight_code`_' to set which languages to be highlighted.
 
 
-Line Block
-==========
+:NOTE: To highlighting codes in converted file, 
+       pygments_ package must installed for docutils_ to
+       parse syntax highlighting.
 
-.. admonition:: Deprecated
+       See http://docutils.sourceforge.net/sandbox/code-block-directive/tools/pygments-enhanced-front-ends/
 
-   The "line-block" directive is deprecated.  Use the `line block
-   syntax`_ instead.
+Cursor Highlighting
+"""""""""""""""""""
 
-   .. _line block syntax: restructuredtext.html#line-blocks
+Some item that could operate by cursor are highlighted when cursor is on.
 
-:Directive Type: "line-block"
-:Doctree Element: line_block_
-:Directive Arguments: None.
-:Directive Options: `:class:`_, `:name:`_
-:Directive Content: Becomes the body of the line block.
+* Links are highlighted in ``hl-incSearch``
 
-The "line-block" directive constructs an element where line breaks and
-initial indentation is significant and inline markup is supported.  It
-is equivalent to a `parsed literal block`_ with different rendering:
-typically in an ordinary serif typeface instead of a
-typewriter/monospaced face, and not automatically indented.  (Have the
-line-block directive begin a block quote to get an indented line
-block.)  Line blocks are useful for address blocks and verse (poetry,
-song lyrics), where the structure of lines is significant.  For
-example, here's a classic::
+  + if the target file is invalid, it will be highlighted by 
+    '`g:riv_file_link_invalid_hl`_'
+* Todo items are highlighted in ``hl-DiffAdd``
 
-    "To Ma Own Beloved Lassie: A Poem on her 17th Birthday", by
-    Ewan McTeagle (for Lassie O'Shea):
+You can disable Cursor Highlighting by set '`g:riv_link_cursor_hl`_' to 0
 
-        .. line-block::
+Docstring Highlighting
+""""""""""""""""""""""
 
-            Lend us a couple of bob till Thursday.
-            I'm absolutely skint.
-            But I'm expecting a postal order and I can pay you back
-                as soon as it comes.
-            Love, Ewan.
+For python files. 
+DocString can be highlighted using reStructuredText.
 
+You can enable it by setting ``g:riv_python_rst_hl`` to 1.
 
+Also you can set the file type to ``rst`` 
+to gain riv features in python file. ::
+    
+    set ft=rst
 
-.. _parsed-literal:
+Indent
+~~~~~~
 
-Parsed Literal Block
-====================
+Smarter indent in insert mode.
 
-:Directive Type: "parsed-literal"
-:Doctree Element: literal_block_
-:Directive Arguments: None.
-:Directive Options: `:class:`_, `:name:`_
-:Directive Content: Becomes the body of the literal block.
+As indenting in reStructuredText is complicated. 
+Riv will fixed indent for lines in the context of 
+blocks, list, explicit marks. 
 
-Unlike an ordinary literal block, the "parsed-literal" directive
-constructs a literal block where the text is parsed for inline markup.
-It is equivalent to a `line block`_ with different rendering:
-typically in a typewriter/monospaced typeface, like an ordinary
-literal block.  Parsed literal blocks are useful for adding hyperlinks
-to code examples.
+If no fix is needed, ``shiftwidth`` will be used for the indenting.
 
-However, care must be taken with the text, because inline markup is
-recognized and there is no protection from parsing.  Backslash-escapes
-may be necessary to prevent unintended parsing.  And because the
-markup characters are removed by the parser, care must also be taken
-with vertical alignment.  Parsed "ASCII art" is tricky, and extra
-whitespace may be necessary.
+* Commands:
+  
+  **Normal**
 
-For example, all the element names in this content model are links::
+  + ``>`` and ``<`` will indent with fixed indent.
 
-    .. parsed-literal::
+    To use original ``shiftwidth`` indent.
 
-       ( (title_, subtitle_?)?,
-         decoration_?,
-         (docinfo_, transition_?)?,
-         `%structure.model;`_ )
+    Use ``<C-E>>`` and ``<C-E><``
 
-Code
-====
+  **Insert**
 
-:Directive Type: "code"
-:Doctree Element: literal_block_, `inline elements`_
-:Directive Arguments: One, optional (formal language).
-:Directive Options: name, class, number-lines.
-:Directive Content: Becomes the body of the literal block.
-:Configuration Setting: syntax_highlight_.
+  + Newline (``<Enter>`` or ``o`` in Normal mode):
+    will start newline with fixed indentation 
+  + ``<BS>`` (Backspace key) and ``<S-Tab>`` .
+    Will use fixed indentation if no preceding non-whitespace character, 
+    otherwise ``<BS>``
+  + ``<Tab>`` (Tab key).
+    Will use fixed indentation if no preceding non-whitespace character, 
+    otherwise ``<Tab>``
+  
 
-(New in Docutils 0.9)
+Insert
+~~~~~~
 
-The "code" directive constructs a literal block. If the code language is
-specified, the content is parsed by the Pygments_ syntax highlighter and
-tokens are stored in nested `inline elements`_ with class arguments
-according to their syntactic category. The actual highlighting requires
-a style-sheet (e.g. one `generated by Pygments`__, see the
-`sandbox/stylesheets`_ for examples).
+Super ``<Tab>`` and Super ``<Enter>`` in insert mode.
 
-The parsing can be turned off with the syntax_highlight_ configuration
-setting and command line option or by specifying the language as `:class:`_
-option instead of directive argument. This also avoids warnings
-when Pygments_ is not installed or the language is not in the
-`supported languages and markup formats`_.
+* ``Enter`` and ``KEnter`` (Keypad Enter) 
+  (with modifier 'Ctrl' and 'Shift'): 
+  
+  + When in a grid table: creating table lines.
+    
+    See Table_ for details.
+  + When in a list context: creating list lines.
+    
+    See Lists_ for details.
 
-For inline code, use the `"code" role`_.
+* ``Tab`` and ``Shift-Tab``:  
+  
+  * If insert-popup-menu is visible, will act as ``<C-N>`` or ``<C-P>``
 
-__ http://pygments.org/docs/cmdline/#generating-styles
-__ http://docutils.sourceforge.net/sandbox/stylesheets/
-.. _Pygments: http://pygments.org/
-.. _syntax_highlight: ../../user/config.html#syntax-highlight
-.. _supported languages and markup formats: http://pygments.org/languages/
-.. _"code" role: roles.html#code
+    Disable it by setting '`g:riv_i_tab_pum_next`_' to 0.
+  * When in a table , ``<Tab>`` to next cell , ``<S-Tab>`` to previous one.
+  * When not in a table, 
 
+    + If it's a list, and cursor is before the list item, will shift the list. 
+    + if have fixed indent, will indent with fixed indent. See indent_.
+    + Otherwise:
+      
+      - if '`g:riv_i_tab_user_cmd`_' is not empty , executing it. 
 
-The following options are recognized:
+        It's for users who want different behavior with ``<Tab>``::
 
-``number-lines`` : [start line number]
-    Precede every line with a line number.
-    The optional argument is the number of the first line (defaut 1).
+          " For snipmate user. 
+          let g:riv_i_tab_pum_next = 0
+          " quote cmd with '"', special key must contain '\'
+          let g:riv_i_tab_user_cmd = "\<c-g>u\<c-r>=snipMate#TriggerSnippet()\<cr>"
 
-and the common options `:class:`_ and `:name:`_.
+      - else act as ``<Tab>`` and ``<BS>``.
+    
+  :NOTE:  ``<S-Tab>`` is acting as ``<BS>`` when not in list or table .
 
-Example::
-  The content of the following directive ::
+* Backspace: indent with fixed indent. See indent_.
+* Most commands can be used in insert mode. Like ``<C-E>ee`` ``<C-E>s1`` ...
 
-   .. code:: python
+:NOTE: To disable mapping of ``<Tab>`` etc. in insert mode.
 
-    def my_function():
-        "just a test"
-        print 8/2
+       Set it in '`g:riv_ignored_imaps`_' , each item is split with ``,``. ::
+        
+        " no <Tab> and <S-Tab>
+        let g:riv_ignored_imaps = "<Tab>,<S-Tab>"
 
-  is parsed and marked up as Python source code.
+       You can view default mappings with '_`g:riv_default.buf_imaps`'
 
+* Insert extra fields.
 
-Math
-====
+  + `:RivCreateDate`_ : Insert current date 
+  + `:RivCreateTime`_ : Insert current time
+  + `:RivCreateEmphasis`_ : Create Emphasis text
+  + `:RivCreateStrong`_ : Create Strong text
+  + `:RivCreateLink`_ : Create Link based on current word
+  + `:RivCreateFoot`_ : Create Footnote
+  + `:RivCreateDate`_ : Insert Current Date
+  + `:RivCreateTime`_ : Insert Current time
+  + `:RivCreateInterpreted`_ : Interpreted
+  + `:RivCreateLiteralInline`_ : LiteralInline
+  + `:RivCreateLiteralBlock`_ : LiteralBlock
+  + `:RivCreateHyperLink`_ : HyperLink
+  + `:RivCreateTransition`_ : Transition
+  + `:RivCreateExplicitMark`_ : ExplicitMark
 
-:Directive Type: "math"
-:Doctree Element: math_block_
-:Directive Arguments: One, optional: prepended to content.
-:Directive Options: `:class:`_, `:name:`_
-:Directive Content: Interpreted as math block(s).
-                    Content blocks separated by a blank line are put in
-                    separate math-block doctree elements.
-:Configuration Setting: math_output_
+RST 
+---
 
-(New in Docutils 0.8)
+Following features are for all document which filetype is ``rst``.
+And are all standard reStructuredText syntax.
 
-The "math" directive inserts block(s) with mathematical content
-(display formulas, equations) into the document. The input format is
-*LaTeX math syntax* (see, e.g. the `Short Math Guide`_) with support
-for Unicode symbols, for example::
+Sections 
+~~~~~~~~~
 
-  .. math::
+Section level and numbers are auto detected.
 
-    Î±_t(i) = P(O_1, O_2, â€¦ O_t, q_t = S_i Î»)
+And it's folded by it's level.
 
-For inline math, use the `"math" role`_.
+* Commands:
 
-Support for math may be limited by the output format. If a writer does
-not support math typesetting, the content is inserted verbatim.
-For HTML, the output format can be set with the `math_output`_
-configuration setting (or the corresponding ``--math-output`` command
-line option).
+  **Normal and Insert Mode**
 
-.. _Short Math Guide: ftp://ftp.ams.org/ams/doc/amsmath/short-math-guide.pdf
-.. _"math" role: roles.html#math
-.. _math_output: ../../user/config.html#math-output
+  + Create and Modify titles: 
 
-Rubric
-======
+    Use `:RivTitle1`_ ``<C-E>s1`` ...  `:RivTitle6`_ ``<C-E>s6`` ,
+    To create level 1 to level 6 section title from current word.
 
-:Directive Type: "rubric"
-:Doctree Element: rubric_
-:Directive Arguments: 1, required (rubric text).
-:Directive Options: `:class:`_, `:name:`_
-:Directive Content: None.
+    If the line empty, you will be asked to input a title.
 
-..
+    And `:RivTitle0`_ ``<C-E>s0`` will create a section title
+    with an overline.
 
-     rubric n. 1. a title, heading, or the like, in a manuscript,
-     book, statute, etc., written or printed in red or otherwise
-     distinguished from the rest of the text. ...
+    Other commands is ``underline`` only.
 
-     -- Random House Webster's College Dictionary, 1991
+    Riv use following punctuations for titles: 
 
-The "rubric" directive inserts a "rubric" element into the document
-tree.  A rubric is like an informal heading that doesn't correspond to
-the document's structure.
+    ``= - ~ " ' ``` , (HTML has 6 levels)
 
+    You can change it with '`g:riv_section_levels`_'
 
-Epigraph
-========
+    The `:RivTitle0`_ will use ``#``
+    
+    :NOTE: Keep in mind sub titles should be one level deeper
+           than current one.
+  
+  + Folding: 
 
-:Directive Type: "epigraph"
-:Doctree Element: block_quote_
-:Directive Arguments: None.
-:Directive Options: None.
-:Directive Content: Interpreted as the body of the block quote.
+    Pressing ``<Enter>`` or double clicking on the section title 
+    will toggle the folding of the section.
 
-An epigraph is an apposite (suitable, apt, or pertinent) short
-inscription, often a quotation or poem, at the beginning of a document
-or section.
+    The section number will be shown when folded.
 
-The "epigraph" directive produces an "epigraph"-class block quote.
-For example, this input::
+  + Jumping:
 
-     .. epigraph::
+    ``<Enter>`` or Clicking on the section reference will bring you to the section title.
 
-        No matter where you go, there you are.
+    E.g.: click the link of Lists_ will bring you to the ``Lists`` Section (in vim)
 
-        -- Buckaroo Banzai
+  + Create a content table:
+    
+    Use `:RivCreateContent`_ or ``<C-E>ic`` to create it.
 
-becomes this document tree fragment::
+    It's similar with the ``content`` directive,
+    except it create the content table into the document.
 
-    <block_quote classes="epigraph">
-        <paragraph>
-            No matter where you go, there you are.
-        <attribution>
-            Buckaroo Banzai
+    The advantage is you can jumping with it in vim,
+    and have full control of it.
 
+    The disadvantage is you must update it every time 
+    after you have changed the document structure.
 
-Highlights
-==========
+    You can set '`g:riv_content_format`_' to change it's format.
+    
+* Extra Options:
 
-:Directive Type: "highlights"
-:Doctree Element: block_quote_
-:Directive Arguments: None.
-:Directive Options: None.
-:Directive Content: Interpreted as the body of the block quote.
+  + Section mark:
 
-Highlights summarize the main points of a document or section, often
-consisting of a list.
+    Section number are separated by '`g:riv_fold_section_mark`_'
 
-The "highlights" directive produces a "highlights"-class block quote.
-See Epigraph_ above for an analogous example.
+See `reStructuredText sections`__ for syntax details.
 
+__ http://docutils.sourceforge.net/docs/ref/rst/restructuredtext.html#sections
 
-Pull-Quote
-==========
+* Misc:
 
-:Directive Type: "pull-quote"
-:Doctree Element: block_quote_
-:Directive Arguments: None.
-:Directive Options: None.
-:Directive Content: Interpreted as the body of the block quote.
+  For convenience, Page-break ``^L`` (Ctrl-L in insert mode) was made to break current section in vim, works like transitions__.
 
-A pull-quote is a small selection of text "pulled out and quoted",
-typically in a larger typeface.  Pull-quotes are used to attract
-attention, especially in long articles.
+__  http://docutils.sourceforge.net/docs/ref/rst/restructuredtext.html#transitions
 
-The "pull-quote" directive produces a "pull-quote"-class block quote.
-See Epigraph_ above for an analogous example.
+Lists
+~~~~~
 
+There are several types of list items in reStructuredText.
 
-Compound Paragraph
-==================
+They are highlighted. Some are folded.
 
-:Directive Type: "compound"
-:Doctree Element: compound_
-:Directive Arguments: None.
-:Directive Options: `:class:`_, `:name:`_
-:Directive Content: Interpreted as body elements.
+* Auto Leveled:
 
-(New in Docutils 0.3.6)
+  Bullet and enumerated list.
 
-The "compound" directive is used to create a compound paragraph, which
-is a single logical paragraph containing multiple physical body
-elements such as simple paragraphs, literal blocks, tables, lists,
-etc., instead of directly containing text and inline elements.  For
-example::
+  When you shift the list or add child/parent list , 
+  the type of list item will be changed automatically.
 
-    .. compound::
+  The level sequence is as follows:  
 
-       The 'rm' command is very dangerous.  If you are logged
-       in as root and enter ::
+  ``* + - 1. A. a. I. i. 1) A) a) I) i) (1) (A) (a) (I) (i)``
+  
+  You can use any of them as a list item, but the changing sequence is hard coded.
 
-           cd /
-           rm -rf *
+  This means when you shift right or add a child list with a ``-`` list item, 
+  the new one will be ``1.``
 
-       you will erase the entire contents of your file system.
+  And if you shift left or add a parent list item with a ``a.`` list item , 
+  the new one will be ``A.``
 
-In the example above, a literal block is "embedded" within a sentence
-that begins in one physical paragraph and ends in another.
+* Auto Numbered:
 
-.. note::
+  Bullet and enumerated list.
 
-   The "compound" directive is *not* a generic block-level container
-   like HTML's ``<div>`` element.  Do not use it only to group a
-   sequence of elements, or you may get unexpected results.
+  When you adding a new list or shifting an list, 
+  these list items will be auto numbered.
 
-   If you need a generic block-level container, please use the
-   container_ directive, described below.
+* Auto Indented:
 
-Compound paragraphs are typically rendered as multiple distinct text
-blocks, with the possibility of variations to emphasize their logical
-unity:
+  Bullet and enumerated list and field list.
 
-* If paragraphs are rendered with a first-line indent, only the first
-  physical paragraph of a compound paragraph should have that indent
-  -- second and further physical paragraphs should omit the indents;
-* vertical spacing between physical elements may be reduced;
-* and so on.
+  When you adding a new list or shifting an list, 
+  these list items will be auto indented.
 
+* Commands:
 
-Container
-=========
+  + Shifting:
 
-:Directive Type: "container"
-:Doctree Element: container_
-:Directive Arguments: One or more, optional (class names).
-:Directive Options: `:name:`_
-:Directive Content: Interpreted as body elements.
+    **Normal and Visual Mode**
 
-(New in Docutils 0.3.10)
+    - Shift right: ``>`` `:RivShiftRight`_ or ``<C-ScrollWheelDown>(UNIX only)``  
+  
+      Shift rightwards with ``ShiftWidth``
 
-The "container" directive surrounds its contents (arbitrary body
-elements) with a generic block-level "container" element.  Combined
-with the optional "classes_" attribute argument(s), this is an
-extension mechanism for users & applications.  For example::
+      If it's a list item, it will indent to the list item's sub list
+  
+    - Shift left: ``<`` `:RivShiftLeft`_ or ``<C-ScrollWheelUp>(UNIX only)``  
 
-    .. container:: custom
+      Shift leftwards with ``ShiftWidth``
 
-       This paragraph might be rendered in a custom way.
+      If it's a list item, it will indent to the list item's parent list
 
-Parsing the above results in the following pseudo-XML::
+    - Format:   ``=``
+      Format list's level and number.
+    - To act as the vim's original ``<`` ``>`` and ``=``,
+      just preceding a ``<C-E>``,  as ``<C-E><`` , ``<C-E>>`` and ``<C-E>=``
 
-    <container classes="custom">
-        <paragraph>
-            This paragraph might be rendered in a custom way.
+      Also ``<S-ScrollWheelDown>`` and ``<S-ScrollWheelUp>`` can 
+      be used in UNIX
 
-The "container" directive is the equivalent of HTML's ``<div>``
-element.  It may be used to group a sequence of elements for user- or
-application-specific purposes.
+    :Tips: To make shifting with mouse more easier.
 
+           You should make sure the vim option ``'selectmode'`` not contain ``mouse``,
+           in order to use mouse to start visual mode, not select mode
+           As commands not working in Select Mode.
 
+           And this option will be reset by ``:behave mswin``.
+           So you should put it behind that.
 
---------
- Tables
---------
+    **Insert Mode**
+  
+    - ``<Tab>`` when cursor is before the list's content
+      will shift right.
+    
+    - ``<S-Tab>`` when cursor is before the list's content.
+      Will shift left.
 
-Formal tables need more structure than the reStructuredText syntax
-supplies.  Tables may be given titles with the table_ directive.
-Sometimes reStructuredText tables are inconvenient to write, or table
-data in a standard format is readily available.  The csv-table_
-directive supports CSV data.
+    :NOTE: As this will break the ``<Tab>`` inserting operation 
+           in ``visual-block insert``. 
+
+           You should use ``<Space>`` instead of ``<Tab>``
+
+           or use ``visual-block replace``
+           See ``:h v_b_i`` and ``:h v_b_r``
+
+  + New List:
+  
+    Insert Mode Only. Note that some terminals pass ``<C-CR>`` and ``<S-CR>``
+    as different (or indistinguishable) mappings, so the alternative key mapping
+    should be used.
+
+    - ``<CR>\<KEnter>`` (enter key and keypad enter key)
+      Insert the content of this list.
+  
+      To insert content in new line of this list item. Add a blank line before it.
+  
+    - ``<C-CR>\<C-KEnter>`` 
+      or ``<C-E>ln``
+      Insert a new list of current list level
+    - ``<S-CR>\<S-KEnter>`` 
+      or ``<C-E>lb``
+      Insert a new list of current child list level
+    - ``<C-S-CR>\<C-S-KEnter>`` 
+      or ``<C-E>lp``
+      Insert a new list of current parent list level
+    - When it's a field list, only the indent is inserted.
+  
+  + Change List Type:
+
+    Normal and Insert Mode:
+    
+    - `:RivListType0`_ ``<C-E>l1`` ... `:RivListType4`_ ``<C-E>l5``
+      Change or add list item symbol of type.
+      
+      The list item of each type is:: 
+      
+        '*' , '1.' , 'a.' , 'A)' ,'i)'
+
+      :NOTE:  You should act this on a new list or list with no sub line.
+
+              As list item changes, the indentation of it is changed.
+              But this action does not change the sub item's indent.
+
+              To change a list and it's sub item 
+              with indentation fix , use shifting: ``>`` or ``<``.
+             
+    - `:RivListDelete`_ ``<C-E>lx``
+      Delete current list item symbol
+
+Links
+~~~~~
+
+You can jumping with links.
+
+And it's highlighted with `Cursor Highlighting`_.
+
+* Commands:
+
+  **Jumping(Normal Mode):**
+
+  + Clicking on a links  will jump to it's target. 
+
+    ``<Enter>/<KEnter>`` or double click or ``<C-E>ko``
+    
+    - A web link ( www.xxx.xxx or http://xxx.xxx.xxx or xxx@xxx.xxx ): 
+
+      Open web browser. 
+
+      And if it's an email address ``xxx@xxx.xxx``,  ``mailto:`` will be added.
+
+      Web browser is set by '`g:riv_web_browser`_'.
+
+    - A internal reference ( ``xxx_ [xxx]_ `xxx`_`` ): 
+
+      Find and Jump to the target.
+
+      If it's an anonymous reference ``xxx__``,
+
+      Will jump to the nearest anonymous target.
+
+    - A internal targets (``.. [xxx]:  .. _xxx:``)
+
+      Find and Jump to the nearest backward reference.
+
+    - A local file (if '`g:riv_file_link_style`_' is not 0):
+
+      Like (``xxx.vim`` or ``[[xxx/xxx]]``)
+
+      Edit the file. 
+
+      To split editing:
+      As no split editing commands were defined, 
+      you should split document first:
+      ``<C-W><C-S>`` or ``<C-W><C-V>``
+
+  + You can jump back to origin position with `````` or ``''``
+
+  **Navigate(Normal Mode):**
+    
+  + Navigate to next/previous link in document.
+
+    ``<Tab>/<S-Tab>`` or ``<C-E>kn/<C-E>kp``
+   
+  **Create (Normal and Insert):**
+
+  + `:RivCreateLink`_ ``<C-E>ik``
+    create a link from current word. 
+
+    If it's empty, you will be asked to input one.
+
+    If the link is not Anonymous References,
+    The target will be put at the end of file by default.
+
+    '`g:riv_create_link_pos`_' can be used to change the target postion.
+
+  + `:RivCreateFoot`_ ``<C-E>if``
+    create a auto numbered footnote. 
+    And append the footnote target to the end of file.
 
 
 Table
-=====
+~~~~~
+
+Tables are highlighted and folded.
+
+For Grid table, it is auto formatted.
+
+* Grid Table: 
+
+  Highlighted and Folded.
+  When folded, the numbers of rows and columns will be shown as '3x2'
+
+  Will be auto formated. Only support equal columns each row (no span).
+  Disable auto-formatting by setting '`g:riv_auto_format_table`_' to 0.
+
+  + Commands:
+
+    - Create: Use ```<C-E>tc`` or `:RivTableCreate`_ to create table
+    - Format: Use ``<C-E>tf`` or `:RivTableFormat`_ to format table.
+
+      It will be auto formatted after leaving insert mode,
+      or pressing ``<Enter>`` or ``<Tab>`` in insert mode.
+
+    **Insert Mode Only:**
+
+    - Inside the Table
+
+      +-------+-------------------------------------------------------------+
+      |       | Grid Table (No column or row span supported yet)            |
+      +-------+-------------------------------------------------------------+
+      | Lines | - <Enter> in column to add a new line                       |
+      |       | - This is the second line of in same row of table.          |
+      +-------+-------------------------------------------------------------+
+      | Rows  | - <C-Enter> to add a separator and a new row                |
+      |       | - <C-S-Enter> to add a header seperator and a new row       |
+      |       |   (There could be only one header seperator in a table)     |
+      |       | - <S-Enter> to jump to next line                            |
+      +-------+-------------------------------------------------------------+
+      | Cell  | - <C-E>tn or <Tab> or RivTableNextCell, jump to next cell   |
+      |       | - <C-E>tp or <S-Tab> or RivTablePrevCell, jump to prev cell |
+      +-------+-------------------------------------------------------------+
+      | Multi | - Multi Byte characters are OK                              |
+      |       | - 一二三四五  かきくけこ                                    |
+      +-------+-------------------------------------------------------------+
+
+    See `Grid Tables`_ for syntax details.
+
+    :NOTE: As ``visual-block insert`` be overrided and could not be used in 
+           a table.
+
+           You can use ``visual-block Replace`` instead. see ``:h v_b_r``
+
+* Simple Table:
+
+  Highlighted and folded.
+  When folded, the numbers of rows and columns will be shown as '3+2'
+
+  No auto formatting.
+
+  ===========  ========================
+        A Simple Table
+  -------------------------------------
+  Col 1        Col 2
+  ===========  ========================
+  1             row 1        
+  2             row 2        
+  3             - first line row 3
+                - second line of row 3
+  ===========  ========================
 
-:Directive Type: "table"
-:Doctree Element: table_
-:Directive Arguments: 1, optional (table title).
-:Directive Options: `:class:`_, `:name:`_
-:Directive Content: A normal reStructuredText table.
+  See `Simple Tables`_ for syntax details.
 
-(New in Docutils 0.3.1)
 
-The "table" directive is used to create a titled table, to associate a
-title with a table::
+Publish
+~~~~~~~
 
-    .. table:: Truth table for "not"
+Convert rst files to html/xml/latex/odt/... 
+(Some command wrapper, docutils_ required)
 
-       =====  =====
-         A    not A
-       =====  =====
-       False  True
-       True   False
-       =====  =====
+* Commands:
 
+  + Convert to Html
 
-.. _csv-table:
+    - `:RivProjectHtmlIndex`_  ``<C-E>wi``
+      browse the html index page.
+    - `:Riv2HtmlFile`_  ``<C-E>2hf``
+      convert to html file.
+  
+    - `:Riv2HtmlAndBrowse`_  ``<C-E>2hh``
+      convert to html file and browse. 
+      Default is 'firefox'
+  
+      The browser is set by `g:riv_web_browser`_, default is ``firefox``
+  
+    - `:Riv2HtmlProject`_ ``<C-E>2hp`` converting whole project into html.
+      And will ask you to copy all the file with extension in '`g:riv_file_link_ext`_' 
+  
+  + `:Riv2Odt`_ ``<C-E>2oo`` convert to odt file and browse by ft browser
+  
+    The file browser is set with '`g:riv_ft_browser`_'. 
+  
+  + `:Riv2Xml`_ ``<C-E>2xx`` convert to xml file and browse by web browser
+  + `:Riv2S5`_ ``<C-E>2ss`` convert to s5 file and browse by web browser
+  + `:Riv2Latex`_ ``<C-E>2ll`` convert to latex file and edit in vim
+  + `:Riv2Pdf`_ ``<C-E>2pp`` convert to latex file and then convert to pdf file.
+  
+* Options:
 
-CSV Table
-=========
+  + If you have installed Pygments_ , code will be highlighted
+    in html , as the syntax highlight style sheet have been embedded
+    in it by Riv.
 
-:Directive Type: "csv-table"
-:Doctree Element: table_
-:Directive Arguments: 1, optional (table title).
-:Directive Options: Possible (see below).
-:Directive Content: A CSV (comma-separated values) table.
+    You can change the style sheet with '`g:riv_html_code_hl_style`_'
+    
+    - Syntax highlight for other formatting are not supported yet.
 
-.. WARNING::
+  + Some misc changing have been done on the style sheet for better view in html.
+    
+    The ``literal`` and ``literal-block``'s background have been set to '#eeeeee'.
+  + To add some args while converting.
 
-   The "csv-table" directive's ":file:" and ":url:" options represent
-   a potential security holes.  They can be disabled with the
-   "file_insertion_enabled_" runtime setting.
+    `g:riv_rst2html_args`_ , `g:riv_rst2latex_args`_ and Etc. can be used.
 
-(New in Docutils 0.3.4)
+  + Output files path
 
-The "csv-table" directive is used to create a table from CSV
-(comma-separated values) data.  CSV is a common data format generated
-by spreadsheet applications and commercial databases.  The data may be
-internal (an integral part of the document) or external (a separate
-file).
+    - For the files that are in a project. 
+      The path of converted files by default is under ``build_path`` of your project directory. 
+  
+      1. Default is ``_build``
+      2. To change the path. Set it in your vimrc::
+        
+           " Assume you have a project name project 1
+           let project1.build_path = '~/Documents/Riv_Build'
+    
+      3. Open the build path: `:Riv2BuildPath`_ ``<C-E>2b``
+      4. Local file link converting will be done. 
+         See `local file link converting`_ for details.
+      5. Set `g:riv_auto_rst2html`_ to 1 to automatic convert after writing.
+         only project file are auto converted.
+  
+    - For the files that not in a project.  
+      '`g:riv_temp_path`_' is used to determine the output path
+  
 
-Example::
 
-    .. csv-table:: Frozen Delights!
-       :header: "Treat", "Quantity", "Description"
-       :widths: 15, 10, 30
+:NOTE: When converting, It will first try ``rst2xxxx2.py`` , then try ``rst2xxxx.py``
 
-       "Albatross", 2.99, "On a stick!"
-       "Crunchy Frog", 1.49, "If we took the bones out, it wouldn't be
-       crunchy, now would it?"
-       "Gannet Ripple", 1.99, "On a stick!"
+       You'd better install the package of python 2 version. 
 
-Block markup and inline markup within cells is supported.  Line ends
-are recognized within cells.
+       And make sure it's in your ``$PATH``
 
-Working limitations:
+       Otherwise errors may occur as py3 version uses 'bytes'.
 
-* Whitespace delimiters are supported only for external CSV files.
 
-* There is no support for checking that the number of columns in each
-  row is the same.  However, this directive supports CSV generators
-  that do not insert "empty" entries at the end of short rows, by
-  automatically adding empty entries.
+Riv 
+----
 
-  .. Add "strict" option to verify input?
+Following features provides more functions for rst documents.
 
-The following options are recognized:
+* You can change some setting for a better working with Sphinx_.
+* Project_, Scratch_, Helpers_ are extra function for managing rst documents.
+* File_, Todos_ are extended syntax items for writing rst document.
 
-``widths`` : integer [, integer...]
-    A comma- or space-separated list of relative column widths.  The
-    default is equal-width columns (100%/#columns).
+Sphinx
+~~~~~~
 
-``header-rows`` : integer
-    The number of rows of CSV data to use in the table header.
-    Defaults to 0.
+Riv can work with Sphinx (see `Sphinx Home`_ ).
 
-``stub-columns`` : integer
-    The number of table columns to use as stubs (row titles, on the
-    left).  Defaults to 0.
+- For now, you can use Cross-referencing document ``:doc:`xxx``` 
+  and downloadable file ``:download:`xxx``` to jump to that document.
+  With setting `g:riv_file_link_style` to 2.
 
-``header`` : CSV data
-    Supplemental data for the table header, added independently of and
-    before any ``header-rows`` from the main CSV data.  Must use the
-    same CSV format as the main CSV data.
+  The Cross-referencing arbitrary locations ``:ref:`xxx``` 
+  are not supported yet.
 
-``file`` : string (newlines removed)
-    The local filesystem path to a CSV data file.
+- To work with other master_doc and source_suffix, 
+  like 'main.txt' instead of 'index.rst'
 
-``url`` : string (whitespace removed)
-    An Internet URL reference to a CSV data file.
+  Define the global '`g:riv_master_doc`_' and '`g:riv_source_suffix`_'
+  or define 'master_doc' and 'source_suffix' in your project.
 
-``encoding`` : name of text encoding
-    The text encoding of the external CSV data (file or URL).
-    Defaults to the document's encoding (if specified).
+- There are no wrapper for making command of Sphinx.
+  You should use ``:make html`` by your own.
 
-``delim`` : char | "tab" | "space"
-    A one-character string used to separate fields.  Defaults to ``,``
-    (comma).  May be specified as a Unicode code point; see the
-    unicode_ directive for syntax details.
+  And you can view the index page by `:RivProjectHtmlIndex`_ or ``<C-E>wi``
 
-``quote`` : char
-    A one-character string used to quote elements containing the
-    delimiter or which start with the quote character.  Defaults to
-    ``"`` (quote).  May be specified as a Unicode code point; see the
-    unicode_ directive for syntax details.
 
-``keepspace`` : flag
-    Treat whitespace immediately following the delimiter as
-    significant.  The default is to ignore such whitespace.
+Project
+~~~~~~~
 
-``escape`` : char
-    A one-character string used to escape the delimiter or quote
-    characters.  May be specified as a Unicode code point; see the
-    unicode_ directive for syntax details.  Used when the delimiter is
-    used in an unquoted field, or when quote characters are used
-    within a field.  The default is to double-up the character,
-    e.g. "He said, ""Hi!"""
+Project is a place to hold your rst documents. 
 
-    .. Add another possible value, "double", to explicitly indicate
-       the default case?
+Though you can edit reStructuredText documents anywhere.
+There are some convenience with projects.
 
-and the common options `:class:`_ and `:name:`_.
+File_
+    Write documents and navigating with local file link. 
+Publish_
+    Convert whole project to html, and view them as wiki.
+Todos_ 
+    Manage all the todo items in a project
+Scratch_ 
+    Writing diary in a project
 
+* Global Commands:
 
-List Table
-==========
+  + `:RivProjectIndex`_ ``<C-E>ww`` to open the first project index.
+  + `:RivProjectList`_ ``<C-E>wa`` to choose one project to open.
+  + `:RivProjectHtmlIndex`_ ``<C-E>wi`` Browse project html index.
 
-:Directive Type: "list-table"
-:Doctree Element: table_
-:Directive Arguments: 1, optional (table title).
-:Directive Options: Possible (see below).
-:Directive Content: A uniform two-level bullet list.
+* All projects are in `g:riv_projects`_, 
 
-(New in Docutils 0.3.8.  This is an initial implementation; `further
-ideas`__ may be implemented in the future.)
+  + Define a project with a dictionary of options,
+    If not defined, it will have the default value ::
 
-__ ../../dev/rst/alternatives.html#list-driven-tables
+      let project1 = { 'Name': 'My Working Notes', 'path': '~/Dropbox/rst',}
+      let g:riv_projects = [project1]
 
-The "list-table" directive is used to create a table from data in a
-uniform two-level bullet list.  "Uniform" means that each sublist
-(second-level list) must contain the same number of list items.
+  + To add multiple projects ::
 
-Example::
+      let project2 = { 'path': '~/Dropbox/rst2',}
+      let g:riv_projects = [project1, project2]
 
-    .. list-table:: Frozen Delights!
-       :widths: 15 10 30
-       :header-rows: 1
+  + if you are editing a rst document outside 
+    a project.
 
-       * - Treat
-         - Quantity
-         - Description
-       * - Albatross
-         - 2.99
-         - On a stick!
-       * - Crunchy Frog
-         - 1.49
-         - If we took the bones out, it wouldn't be
-           crunchy, now would it?
-       * - Gannet Ripple
-         - 1.99
-         - On a stick!
+    It's settings will using the first one.
 
-The following options are recognized:
+File
+~~~~
 
-``widths`` : integer [integer...]
-    A comma- or space-separated list of relative column widths.  The
-    default is equal-width columns (100%/#columns).
+The link to edit local files.  ``non-reStructuredText syntax``
 
-``header-rows`` : integer
-    The number of rows of list data to use in the table header.
-    Defaults to 0.
+As reStructuredText haven't define a pattern for local files currently.
 
-``stub-columns`` : integer
-    The number of table columns to use as stubs (row titles, on the
-    left).  Defaults to 0.
+Riv provides some convenient way to link to other local files in
+the rst documents. 
 
-and the common options `:class:`_ and `:name:`_.
+* For linking with local file in vim easily,
+  The filename with extension , 
+  like ``xxx.rst``  ``~/Documents/xxx.py``,
+  will be highlighted and linked, only in vim.
 
+  And you can disable highlighting it with 
+  setting '`g:riv_file_ext_link_hl`_' to 0.
 
-----------------
- Document Parts
-----------------
+* Using Rst's default HyperLink syntax to link local files.
 
-.. _contents:
+  ::
 
-Table of Contents
-=================
+      xxx.rst_
+      Dir
 
-:Directive Type: "contents"
-:Doctree Elements: pending_, topic_
-:Directive Arguments: One, optional: title.
-:Directive Options: Possible.
-:Directive Content: None.
+      .. _xxx.rst: xxx.rst 
+      .. _Dir: Dir/index.rst
 
-The "contents" directive generates a table of contents (TOC) in a
-topic_.  Topics, and therefore tables of contents, may occur anywhere
-a section or transition may occur.  Body elements and topics may not
-contain tables of contents.
+  The ``:RivCreateLink`` (``<C-E>ck``) command are optimized to simplify working with them.
 
-Here's the directive in its simplest form::
+  You can type a ``xxx.rst`` or ``Dir/`` then use the command to make a link.
 
-    .. contents::
+  For Simpify using, The local file links with 
+  `g:riv_file_link_ext`_ will be auto opened in vim with 
+  ``<2-Leftmouse>``, ``<CR>`` and ``:RivLinkOpen``
+  if `g:riv_open_link_location`_ is set to 1.
 
-Language-dependent boilerplate text will be used for the title.  The
-English default title text is "Contents".
+  You can use ``:RivLinkShow`` to move to the location only.
 
-An explicit title may be specified::
+  Also, The ``xxx.rst`` will be changed to ``xxx.html`` when convert to html
 
-    .. contents:: Table of Contents
+* WARNING! This method is deprecated! Use rst's normal link
 
-The title may span lines, although it is not recommended::
+  Two types for linking file while converting to other format.
+  (works for document in project only.)
 
-    .. contents:: Here's a very long Table of
-       Contents title
+  :MoinMoin: use ``[[xxx]]`` to link to a local file.
+  :Sphinx: use ``:doc:`xxx``` and ``:download:`xxx.rst``` to link to local
+           file and local document.
 
-Options may be specified for the directive, using a field list::
+           See Sphinx_Role_Doc_.
+           
+           It will be not changed to link with Riv.
+           You'd better use it with Sphinx's tool set.
 
-    .. contents:: Table of Contents
-       :depth: 2
+  + You can switch style with '`g:riv_file_link_style`_'
 
-If the default title is to be used, the options field list may begin
-on the same line as the directive marker::
+    - when set to 1, ``MoinMoin``: 
+    
+      Words like ``[[xxx]]`` ``[[xxx.vim]]`` will be detected as file link. 
 
-    .. contents:: :depth: 2
+      Words like ``[[xxx/]]' will link to ``xxx/index.rst``
 
-The following options are recognized:
+      Words like ``[[/xxxx/xxx.rst]]`` 
+      will link to ``DOC_ROOT/xxx/xxx.rst``
 
-``depth`` : integer
-    The number of section levels that are collected in the table of
-    contents.  The default is unlimited depth.
+      Words like ``[[~/xxx/xxx.rst]]``  ``[[x:/xxx/xxx.rst]]``
+      will be considered as external file links
 
-``local`` : flag (empty)
-    Generate a local table of contents.  Entries will only include
-    subsections of the section in which the directive is given.  If no
-    explicit title is given, the table of contents will not be titled.
+      Words like ``[[/xxxx/xxx/]]`` ``[[~/xxx/xxx/]]`` 
+      will be considered as external directory links, 
+      and link to the directory.
 
-``backlinks`` : "entry" or "top" or "none"
-    Generate links from section headers back to the table of contents
-    entries, the table of contents itself, or generate no backlinks.
+    - when set to 2, ``Sphinx``:
 
-``class`` : text
-    Set a `"classes"`_ attribute value on the topic element.  See the
-    class_ directive below.
+      Words like ``:doc:`xxx.rst``` ``:doc:`xxx.py``` ``:doc:`xxx.cpp``` will be detected as file link.
 
+      NOTE: words like ``:doc:`xxx/``` are illegal in sphinx, You should use ``:doc:`xxx/index```  , 
+      and link to ``xxx/index.rst``
 
-.. _sectnum:
-.. _section-autonumbering:
+      Words like ``:doc:`/xxxx/xxx.rst```
+      will link to ``DOC_ROOT/xxxx/xxx.rst``
+    
+      Words like ``:download:`~/xxx/xxx.py``` ``:download:`/xxx/xxx.py``` ``:download:`x:/xxx.rst```
+      will be considered as external file links
 
-Automatic Section Numbering
-===========================
+      Words like ``:download:`~/xxx/xxx/``` 
+      will be considered as external directory links, 
+      and link to the directory.
 
-:Directive Type: "sectnum" or "section-autonumbering" (synonyms)
-:Doctree Elements: pending_, generated_
-:Directive Arguments: None.
-:Directive Options: Possible.
-:Directive Content: None.
-:Configuration Setting: sectnum_xform_
+      You can add other extensions with '`g:riv_file_link_ext`_'.
 
-The "sectnum" (or "section-autonumbering") directive automatically numbers
-sections and subsections in a document (if not disabled by the
-``--no-section-numbering`` command line option or the `sectnum_xform`_
-configuration setting).
+    - when set to 0, no local file link.
+    - default is 1.
 
-Section numbers are of the "multiple enumeration" form, where each
-level has a number, separated by periods.  For example, the title of section
-1, subsection 2, subsubsection 3 would have "1.2.3" prefixed.
+  
+  :NOTE: **Difference between extension and link style.**
 
-The "sectnum" directive does its work in two passes: the initial parse
-and a transform.  During the initial parse, a "pending" element is
-generated which acts as a placeholder, storing any options internally.
-At a later stage in the processing, the "pending" element triggers a
-transform, which adds section numbers to titles.  Section numbers are
-enclosed in a "generated" element, and titles have their "auto"
-attribute set to "1".
+         The ``[[/xxx]]`` and ``:doc:`/xxx``` 
+         are linked to Document Root ``DOC_ROOT/xxx.rst``
+         both with MoinMoin and sphinx style(?).
 
-The following options are recognized:
+         But the ``/xxx/xxx.rst`` detected with extension
+         will be linked to ``/xxx/xxx.rst`` in your disk 
 
-``depth`` : integer
-    The number of section levels that are numbered by this directive.
-    The default is unlimited depth.
+* The file links are highlighted. See `Cursor Highlighting`_
+* To delete a local file in project.
 
-``prefix`` : string
-    An arbitrary string that is prefixed to the automatically
-    generated section numbers.  It may be something like "3.2.", which
-    will produce "3.2.1", "3.2.2", "3.2.2.1", and so on.  Note that
-    any separating punctuation (in the example, a period, ".") must be
-    explicitly provided.  The default is no prefix.
+  `:RivDeleteFile`_ ``<C-E>df``
+  it will also delete all reference to this file in ``index.rst`` of the directory.
 
-``suffix`` : string
-    An arbitrary string that is appended to the automatically
-    generated section numbers.  The default is no suffix.
+Local File Link Converting
+""""""""""""""""""""""""""
+       
+As the local file link is not the default syntax in reStructuredText.
+The links need converting before Publish_.
 
-``start`` : integer
-    The value that will be used for the first section number.
-    Combined with ``prefix``, this may be used to force the right
-    numbering for a document split over several source files.  The
-    default is 1.
+And it's only converted for rst file in a Project_.
 
-.. _sectnum_xform: ../../user/config.html#sectnum-xform
+Those detected local file link will be converted to an embedded link. 
+in this form::
 
+ `xxx.rst <xxx.html>`_ `xxx.py <xxx.py>`_
 
-.. _header:
-.. _footer:
+:NOTE: link converting in a table will make the table error format.
+       So you'd better convert it to a link manually.
+       Use `:RivCreateLink`_ or ``<C-E>ck`` to 
+       create it manually. ::
+   
+           file.rst_
 
-Document Header & Footer
-========================
+           .. _file.rst:: file.html   
 
-:Directive Types: "header" and "footer"
-:Doctree Elements: decoration_, header, footer
-:Directive Arguments: None.
-:Directive Options: None.
-:Directive Content: Interpreted as body elements.
+For now it's overhead with substitute by a temp file.
+A parser for docutils_ is needed in the future.
 
-(New in Docutils 0.3.8)
+And for Sphinx_ users.
+You should use Sphinx's tool set to convert it.
 
-The "header" and "footer" directives create document decorations,
-useful for page navigation, notes, time/datestamp, etc.  For example::
+Scratch
+~~~~~~~
+  
+Scratch is a place for writing diary or notes.
 
-    .. header:: This space for rent.
+* `:RivScratchCreate`_ ``<C-E>sc``
+  Create or jump to the scratch of today.
 
-This will add a paragraph to the document header, which will appear at
-the top of the generated web page or at the top of every printed page.
+  Scratches are created auto named by date in '%Y-%m-%d' format.
 
-These directives may be used multiple times, cumulatively.  There is
-currently support for only one header and footer.
+* `:RivScratchView`_ ``<C-E>sv``
+  View Scratch index.
 
-.. note::
+  The index is auto created. Separate scratches by years and month
+  
+  You can change the month name using 
+  '`g:riv_month_names`_'. 
 
-   While it is possible to use the "header" and "footer" directives to
-   create navigational elements for web pages, you should be aware
-   that Docutils is meant to be used for *document* processing, and
-   that a navigation bar is not typically part of a document.
 
-   Thus, you may soon find Docutils' abilities to be insufficient for
-   these purposes.  At that time, you should consider using a
-   documentation generator like Sphinx_ rather than the "header" and
-   "footer" directives.
+Scratches will be put in scratch folder in project directory.
+You can change it with 'scratch_path' of project setting ,default is 'Scratch'::
+    
+    " Use another directory
+    let project1.scratch_path = 'Diary'
+    " Use absolute path, then no todo helper and no converting for it.
+    let project1.scratch_path = '~/Documents/Diary'
 
-   .. _Sphinx: http://sphinx-doc.org/
+Todos
+~~~~~
 
-In addition to the use of these directives to populate header and
-footer content, content may also be added automatically by the
-processing system.  For example, if certain runtime settings are
-enabled, the document footer is populated with processing information
-such as a datestamp, a link to `the Docutils website`_, etc.
+Todo items to keep track of todo things.  ``non-reStructuredText syntax``
 
-.. _the Docutils website: http://docutils.sourceforge.net
+It is Todo-box or Todo-keywords in a bullet/enumerated/field list.
 
+* Todo Box:
 
-------------
- References
-------------
+  + [ ] This is a todo item of initial state.
+  + [o] This is a todo item that's in progress.
+  + [X] This is a todo item that's finished.
 
-.. _target-notes:
+  + You can change the todo box item by '`g:riv_todo_levels`_' ,
 
-Target Footnotes
-================
 
-:Directive Type: "target-notes"
-:Doctree Elements: pending_, footnote_, footnote_reference_
-:Directive Arguments: None.
-:Directive Options: `:class:`_, `:name:`_
-:Directive Options: Possible.
-:Directive Content: None.
+* Todo Keywords:
+    
+  Todo Keywords are also supported
 
-The "target-notes" directive creates a footnote for each external
-target in the text, and corresponding footnote references after each
-reference.  For every explicit target (of the form, ``.. _target name:
-URL``) in the text, a footnote will be generated containing the
-visible URL as content.
+  + FIXED A todo item of FIXME/FIXED keyword group.
+  + DONE 2012-06-13 ~ 2012-06-23 A todo item of TODO/DONE keyword group.
+  + START A todo item of START/PROCESS/STOP keyword group.
+  + You can define your own keyword group for todo items with '`g:riv_todo_keywords`_'
 
+* Date stamps:
 
-Footnotes
-=========
+  Todo item's start or end date.
 
-**NOT IMPLEMENTED YET**
+  + [X] 2012-06-23 A todo item with date stamp
+  + Double Click or ``<Enter>`` or `:RivTodoDate`_ on a date stamp to change date. 
 
-:Directive Type: "footnotes"
-:Doctree Elements: pending_, topic_
-:Directive Arguments: None?
-:Directive Options: Possible?
-:Directive Content: None.
+    If you have Calendar_ installed , it will use it to choose date.
 
-@@@
+    .. _Calendar: https://github.com/mattn/calendar-vim
+  + It is controlled by '`g:riv_todo_datestamp`_'
 
+    - when set to 0 , no date stamp
+    - when set to 1 , no initial date stamp ,
+      will add a finish date stamp when it's done.
 
-Citations
-=========
+      1. [X] 2012-06-23 This is a todo item with finish date stamp, 
 
-**NOT IMPLEMENTED YET**
+    - when set to 2 , will initial with a start date stamp.
+      And when it's done , will add a finish date stamp.
 
-:Directive Type: "citations"
-:Doctree Elements: pending_, topic_
-:Directive Arguments: None?
-:Directive Options: Possible?
-:Directive Content: None.
+      1. [ ] 2012-06-23 This is a todo item with start date stamp
+      2. [X] 2012-06-23 ~ 2012-06-23  A todo item with both start and finish date stamp. 
+  
+    - Default is 1
 
-@@@
+* Priorities:
 
+  The Priorities of todo item
 
----------------
- HTML-Specific
----------------
+  + [ ] [#A] a todo item of priority A
+  + [ ] [#C] a todo item of priority C
+  + Double Click or ``<Enter>`` or `:RivTodoPrior`_ on priority item 
+    to change priority. 
+  + You can define the priority chars by '`g:riv_todo_priorities`_'
 
-Meta
-====
+* Actions:
 
-:Directive Type: "meta"
-:Doctree Element: meta (non-standard)
-:Directive Arguments: None.
-:Directive Options: None.
-:Directive Content: Must contain a flat field list.
+  Add Todo Item
+  
+  + Use `:RivTodoToggle`_ or ``<C-E>ee`` to add or switch the todo progress.
+    
+    Change default todo group by '`g:riv_todo_default_group`_'
 
-The "meta" directive is used to specify HTML metadata stored in HTML
-META tags.  "Metadata" is data about data, in this case data about web
-pages.  Metadata is used to describe and classify web pages in the
-World Wide Web, in a form that is easy for search engines to extract
-and collate.
 
-Within the directive block, a flat field list provides the syntax for
-metadata.  The field name becomes the contents of the "name" attribute
-of the META tag, and the field body (interpreted as a single string
-without inline markup) becomes the contents of the "content"
-attribute.  For example::
+  + Use `:RivTodoType1`_ ``<C-E>e1`` ... `:RivTodoType4`_ ``<C-E>e4`` 
+    to add or change the todo item by group. 
+  + Use `:RivTodoAsk`_ ``<C-E>e``` will show an keyword group list to choose.
 
-    .. meta::
-       :description: The reStructuredText plaintext markup language
-       :keywords: plaintext, markup language
+  Change Todo Status
 
-This would be converted to the following HTML::
+  + Double Click or ``<Enter>`` in the box/keyword to switch the todo progress.
+  
 
-    <meta name="description"
-        content="The reStructuredText plaintext markup language">
-    <meta name="keywords" content="plaintext, markup language">
+ 
+  Delete Item 
 
-Support for other META attributes ("http-equiv", "scheme", "lang",
-"dir") are provided through field arguments, which must be of the form
-"attr=value"::
+  + Use `:RivTodoDel`_ ``<C-E>ex`` to delete the whole todo item
 
-    .. meta::
-       :description lang=en: An amusing story
-       :description lang=fr: Une histoire amusante
+  Helper
 
-And their HTML equivalents::
+  + Use `:RivHelpTodo`_ or ``<C-E>ht`` to open a `Todo Helper`_
+  
+* Folding Info:
 
-    <meta name="description" lang="en" content="An amusing story">
-    <meta name="description" lang="fr" content="Une histoire amusante">
+  When list is folded. 
+  The statistics of the child items (or this item) todo progress will be shown.
+* Highlights:
+   
+  Todo items are highlighted.
 
-Some META tags use an "http-equiv" attribute instead of the "name"
-attribute.  To specify "http-equiv" META tags, simply omit the name::
+  As it's not the reStructuredText syntax. 
+  So highlighted in vim only.
 
-    .. meta::
-       :http-equiv=Content-Type: text/html; charset=ISO-8859-1
+  When cursor are in a Todo Item , current item will be highlighted.
 
-HTML equivalent::
+Helpers
+~~~~~~~
 
-    <meta http-equiv="Content-Type"
-         content="text/html; charset=ISO-8859-1">
+A window for helping project management.
 
+* Basic Commands:
 
-Imagemap
+  + ``/`` to enter search mode.
+    Search item matching inputing, 
+    ``<Enter>`` or ``<Esc>`` to quit search mode.
+      
+    Set '`g:riv_fuzzy_help`_' to 1 to enable fuzzy searching in helper.
+
+  + ``<Tab>`` to switch content, 
+  + ``<Enter>`` or Double Click to jump to the item.
+  + ``<Esc>`` or ``q`` to quit the window
+
+Todo Helper
+"""""""""""
+
+A helper to manage todo items of current project.
+When current document is not in a project, will show current file's todo items.
+
++ `:RivHelpTodo`_ or ``<C-E>ht``
+  Open Todo Helper.
+  Default is in search mode.
+
+File Helper
+"""""""""""
+
+A helper to show rst files of current directory.
+
+Also indicating following files if exists::
+
+    'ROOT': 'RT' Root of project
+    'INDX': 'IN' Index of current directory
+    'CURR': 'CR' Current file
+    'PREV': 'PR' Previous file
+
++ `:RivHelpFile`_ or ``<C-E>hf``
+  Open File Helper.
+  Default is in normal mode.
+
+Section Helper
+""""""""""""""
+A helper showing current document section numbers
+
++ `:RivHelpSection`_ or ``<C-E>hs``
+  Open Section Helper.
+  Default is in normal mode.
+
+Appendix
 ========
 
-**NOT IMPLEMENTED YET**
+Commands
+--------
 
-Non-standard element: imagemap.
++ Default leader map for Riv is ``<C-E>``.
+  You can change it by '`g:riv_global_leader`_' 
+  
++ To remap a single mapping, use ``map`` in your vimrc::
 
+        map <C-E>wi    :RivIndex<CR> 
 
------------------------------------------
- Directives for Substitution Definitions
------------------------------------------
++ All commands can be executed by ``:{cmd}``.
+  For example: ``:RivIndex`` to open the default Project Index.
 
-The directives in this section may only be used in substitution
-definitions.  They may not be used directly, in standalone context.
-The `image`_ directive may be used both in substitution definitions
-and in the standalone context.
++ You can use menu to view the commands Shortcut either.
+  ``:popup Riv`` Can be used when you not showing the menu bar.
 
 
-.. _replace:
++ **Global**
 
-Replacement Text
-================
+  - _`:RivProjectIndex` : Open the default Riv project index in vim.
 
-:Directive Type: "replace"
-:Doctree Element: Text & `inline elements`_
-:Directive Arguments: None.
-:Directive Options: None.
-:Directive Content: A single paragraph; may contain inline markup.
+    **Normal** :	<C-E>ww,<C-E><C-W><C-W>
 
-The "replace" directive is used to indicate replacement text for a
-substitution reference.  It may be used within substitution
-definitions only.  For example, this directive can be used to expand
-abbreviations::
+  - _`:RivProjectList` : Show Riv project list.
 
-    .. |reST| replace:: reStructuredText
+    **Normal** :	<C-E>wa,<C-E><C-W><C-A>
 
-    Yes, |reST| is a long word, so I can't blame anyone for wanting to
-    abbreviate it.
+  - _`:RivProjectHtmlIndex` : Browse project html index.
 
-As reStructuredText doesn't support nested inline markup, the only way
-to create a reference with styled text is to use substitutions with
-the "replace" directive::
+    **Normal** :	<C-E>wi,<C-E><C-W><C-I>
 
-    I recommend you try |Python|_.
+  - _`:RivScratchCreate` : Create Or Edit Scratch of today.
 
-    .. |Python| replace:: Python, *the* best language around
-    .. _Python: http://www.python.org/
+    **Normal** :	<C-E>sc,<C-E><C-S><C-C>
 
+  - _`:RivScratchView` : View The Index of Scratch Directory
 
-.. _unicode:
+    **Normal** :	<C-E>sv,<C-E><C-S><C-V>
 
-Unicode Character Codes
-=======================
++ **View**
 
-:Directive Type: "unicode"
-:Doctree Element: Text
-:Directive Arguments: One or more, required (Unicode character codes,
-                      optional text, and comments).
-:Directive Options: Possible.
-:Directive Content: None.
+  - _`:RivFoldToggle` : Toggle Fold
 
-The "unicode" directive converts Unicode character codes (numerical
-values) to characters, and may be used in substitution definitions
-only.
+    **Normal** :	<C-E><Space><Space>
 
-The arguments, separated by spaces, can be:
+  - _`:RivFoldAll` : Toggle all folding
 
-* **character codes** as
+    **Normal** :	<C-E><Space>a
 
-  - decimal numbers or
+  - _`:RivFoldUpdate` : Update Folding
 
-  - hexadecimal numbers, prefixed by ``0x``, ``x``, ``\x``, ``U+``,
-    ``u``, or ``\u`` or as XML-style hexadecimal character entities,
-    e.g. ``&#x1a2b;``
+    **Normal** :	<C-E><Space>u
 
-* **text**, which is used as-is.
+  - _`:RivLinkOpen` : Open Link under Cursor
 
-Text following " .. " is a comment and is ignored.  The spaces between
-the arguments are ignored and thus do not appear in the output.
-Hexadecimal codes are case-insensitive.
+    **Normal** :	<C-E>ko
 
-For example, the following text::
+  - _`:RivLinkShow` : Move cursor to the link target.
 
-    Copyright |copy| 2003, |BogusMegaCorp (TM)| |---|
-    all rights reserved.
+    **Normal** :	<C-E>ks
 
-    .. |copy| unicode:: 0xA9 .. copyright sign
-    .. |BogusMegaCorp (TM)| unicode:: BogusMegaCorp U+2122
-       .. with trademark sign
-    .. |---| unicode:: U+02014 .. em dash
-       :trim:
+  - _`:RivLinkNext` : Jump to Next Link
 
-results in:
+    **Normal** :	<C-E>kn,<TAB>
 
-    Copyright |copy| 2003, |BogusMegaCorp (TM)| |---|
-    all rights reserved.
+  - _`:RivLinkPrev` : Jump to Prev Linx
 
-    .. |copy| unicode:: 0xA9 .. copyright sign
-    .. |BogusMegaCorp (TM)| unicode:: BogusMegaCorp U+2122
-       .. with trademark sign
-    .. |---| unicode:: U+02014 .. em dash
-       :trim:
+    **Normal** :	<C-E>kp,<S-TAB>
 
-The following options are recognized:
+  - _`:RivShiftRight` : Shift Right with level and indent adjustment.
 
-``ltrim`` : flag
-    Whitespace to the left of the substitution reference is removed.
+    **Normal,Visual** :	<C-E>l>,>,<C-ScrollwheelDown>
 
-``rtrim`` : flag
-    Whitespace to the right of the substitution reference is removed.
+  - _`:RivShiftLeft` : Shift Left with level and indent adjustment.
 
-``trim`` : flag
-    Equivalent to ``ltrim`` plus ``rtrim``; whitespace on both sides
-    of the substitution reference is removed.
+    **Normal,Visual** :	<C-E>l<,<,<C-ScrollwheelUp>
 
+  - _`:RivShiftEqual` : Format List level
 
-Date
-====
+    **Normal,Visual** :	<C-E>l=,=
 
-:Directive Type: "date"
-:Doctree Element: Text
-:Directive Arguments: One, optional (date format).
-:Directive Options: None.
-:Directive Content: None.
+  - _`:RivNormRight` : Normal Shift Right
 
-The "date" directive generates the current local date and inserts it
-into the document as text.  This directive may be used in substitution
-definitions only.
+    **Normal,Visual** :	<C-E>>,<S-ScrollwheelDown>
 
-The optional directive content is interpreted as the desired date
-format, using the same codes as Python's time.strftime function.  The
-default format is "%Y-%m-%d" (ISO 8601 date), but time fields can also
-be used.  Examples::
+  - _`:RivNormLeft` : Normal Shift Left
 
-    .. |date| date::
-    .. |time| date:: %H:%M
+    **Normal,Visual** :	<C-E><lt>,<S-ScrollwheelUp>
 
-    Today's date is |date|.
+  - _`:RivNormEqual` : Normal Equal
 
-    This document was generated on |date| at |time|.
+    **Normal,Visual** :	<C-E>=
 
+  - _`:RivItemClick` : Open Link,Toggle item and toggle section folding
 
----------------
- Miscellaneous
----------------
+    **Normal** :	<2-LeftMouse>
 
-.. _include:
+  - _`:RivItemToggle` : Open Link, Toggle item
 
-Including an External Document Fragment
-=======================================
+    **Normal** :	<CR>,<KEnter>
 
-:Directive Type: "include"
-:Doctree Elements: Depend on data being included
-                   (literal_block_ with ``code`` or ``literal`` option).
-:Directive Arguments: One, required (path to the file to include).
-:Directive Options: Possible.
-:Directive Content: None.
-:Configuration Setting: file_insertion_enabled_
++ **Doc**
 
-.. WARNING::
+  - _`:RivTitle1` : Create Type 1 Title
 
-   The "include" directive represents a potential security hole.  It
-   can be disabled with the "file_insertion_enabled_" runtime setting.
+    **Normal,Insert** :	<C-E>s1
 
-   .. _file_insertion_enabled: ../../user/config.html#file-insertion-enabled
+  - _`:RivTitle2` : Create Type 2 Title
 
-The "include" directive reads a text file. The directive argument is
-the path to the file to be included, relative to the document
-containing the directive. Unless the options ``literal`` or ``code``
-are given, the file is parsed in the current document's context at the
-point of the directive. For example::
+    **Normal,Insert** :	<C-E>s2
 
-    This first example will be parsed at the document level, and can
-    thus contain any construct, including section headers.
+  - _`:RivTitle3` : Create Type 3 Title
 
-    .. include:: inclusion.txt
+    **Normal,Insert** :	<C-E>s3
 
-    Back in the main document.
+  - _`:RivTitle4` : Create Type 4 Title
 
-        This second example will be parsed in a block quote context.
-        Therefore it may only contain body elements.  It may not
-        contain section headers.
+    **Normal,Insert** :	<C-E>s4
 
-        .. include:: inclusion.txt
+  - _`:RivTitle5` : Create Type 5 Title
 
-If an included document fragment contains section structure, the title
-adornments must match those of the master document.
+    **Normal,Insert** :	<C-E>s5
 
-Standard data files intended for inclusion in reStructuredText
-documents are distributed with the Docutils source code, located in
-the "docutils" package in the ``docutils/parsers/rst/include``
-directory.  To access these files, use the special syntax for standard
-"include" data files, angle brackets around the file name::
+  - _`:RivTitle6` : Create Type 6 Title
 
-    .. include:: <isonum.txt>
+    **Normal,Insert** :	<C-E>s6
 
-The current set of standard "include" data files consists of sets of
-substitution definitions.  See `reStructuredText Standard Definition
-Files`__ for details.
+  - _`:RivTitle0` : Create Type 0 Title
 
-__ definitions.html
+    **Normal,Insert** :	<C-E>s0
 
-The following options are recognized:
+  - _`:RivTableCreate` : Create a Table
 
-``start-line`` : integer
-    Only the content starting from this line will be included.
-    (As usual in Python, the first line has index 0 and negative values
-    count from the end.)
+    **Normal,Insert** :	<C-E>tc
 
-``end-line`` : integer
-    Only the content up to (but excluding) this line will be included.
+  - _`:RivTableFormat` : Format table
 
-``start-after`` : text to find in the external data file
-    Only the content after the first occurrence of the specified text
-    will be included.
+    **Normal,Insert** :	<C-E>tf
 
-``end-before`` : text to find in the external data file
-    Only the content before the first occurrence of the specified text
-    (but after any ``after`` text) will be included.
+  - _`:RivTableNextCell` : Nav to Next Cell
 
-``literal`` : flag (empty)
-    The entire included text is inserted into the document as a single
-    literal block.
+    **Normal,Insert** :	<C-E>tn
 
-``code`` : formal language (optional)
-    The argument and the content of the included file are passed to
-    the code_ directive (useful for program listings).
-    (New in Docutils 0.9)
+  - _`:RivTablePrevCell` : Nav to Prev Cell
 
-``number-lines`` : [start line number]
-    Precede every code line with a line number.
-    The optional argument is the number of the first line (defaut 1).
-    Works only with ``code`` or ``literal``.
-    (New in Docutils 0.9)
+    **Normal,Insert** :	<C-E>tp
 
-``encoding`` : name of text encoding
-    The text encoding of the external data file.  Defaults to the
-    document's input_encoding_.
+  - _`:RivListNew` : Create a New List
 
-    .. _input_encoding: ../../user/config.html#input-encoding
+    **Normal,Insert** :	<C-E>ln
 
-``tab-width`` :  integer
-    Number of spaces for hard tab expansion.
-    A negative value prevents expansion of hard tabs. Defaults to the
-    tab_width_ configuration setting.
+  - _`:RivListSub` : Create a sub list item
 
-    .. _tab_width: ../../user/config.html#tab-width
+    **Normal,Insert** :	<C-E>lb
 
+  - _`:RivListSup` : Create a sup list item
 
-With ``code`` or ``literal`` the common options `:class:`_ and
-`:name:`_ are recognized as well.
+    **Normal,Insert** :	<C-E>lp
 
-Combining ``start/end-line`` and ``start-after/end-before`` is possible. The
-text markers will be searched in the specified lines (further limiting the
-included content).
+  - _`:RivListToggle` : ToggleList item
 
-.. _raw-directive:
+    **Normal,Insert** :	<C-E>l`
 
-Raw Data Pass-Through
-=====================
+  - _`:RivListDelete` : Delete List item
 
-:Directive Type: "raw"
-:Doctree Element: raw_
-:Directive Arguments: One or more, required (output format types).
-:Directive Options: Possible.
-:Directive Content: Stored verbatim, uninterpreted.  None (empty) if a
-                    "file" or "url" option given.
-:Configuration Setting: raw_enabled_
+    **Normal,Insert** :	<C-E>lx
 
-.. WARNING::
+  - _`:RivListType0` : Create a List type 0
 
-   The "raw" directive represents a potential security hole.  It can
-   be disabled with the "raw_enabled_" or "file_insertion_enabled_"
-   runtime settings.
+    **Normal,Insert** :	<C-E>l1
 
-   .. _raw_enabled: ../../user/config.html#raw-enabled
+  - _`:RivListType1` : Create a List type 1
 
-.. Caution::
+    **Normal,Insert** :	<C-E>l2
 
-   The "raw" directive is a stop-gap measure allowing the author to
-   bypass reStructuredText's markup.  It is a "power-user" feature
-   that should not be overused or abused.  The use of "raw" ties
-   documents to specific output formats and makes them less portable.
+  - _`:RivListType2` : Create a List type 2
 
-   If you often need to use the "raw" directive or a "raw"-derived
-   interpreted text role, that is a sign either of overuse/abuse or
-   that functionality may be missing from reStructuredText.  Please
-   describe your situation in a message to the Docutils-users_ mailing
-   list.
+    **Normal,Insert** :	<C-E>l3
 
-.. _Docutils-users: ../../user/mailing-lists.html#docutils-users
+  - _`:RivListType3` : Create a List type 3
 
-The "raw" directive indicates non-reStructuredText data that is to be
-passed untouched to the Writer.  The names of the output formats are
-given in the directive arguments.  The interpretation of the raw data
-is up to the Writer.  A Writer may ignore any raw output not matching
-its format.
+    **Normal,Insert** :	<C-E>l4
 
-For example, the following input would be passed untouched by an HTML
-Writer::
+  - _`:RivListType4` : Create a List type 4
 
-    .. raw:: html
+    **Normal,Insert** :	<C-E>l5
 
-       <hr width=50 size=10>
+  - _`:RivTodoToggle` : Toggle Todo item's status
 
-A LaTeX Writer could insert the following raw content into its
-output stream::
+    **Normal,Insert** :	<C-E>ee
 
-    .. raw:: latex
+  - _`:RivTodoDel` : Del Todo Item
 
-       \setlength{\parindent}{0pt}
+    **Normal,Insert** :	<C-E>ex
 
-Raw data can also be read from an external file, specified in a
-directive option.  In this case, the content block must be empty.  For
-example::
+  - _`:RivTodoDate` : Change Date stamp under cursor
 
-    .. raw:: html
-       :file: inclusion.html
+    **Normal,Insert** :	<C-E>ed
 
-Inline equivalents of the "raw" directive can be defined via
-`custom interpreted text roles`_ derived from the `"raw" role`_.
+  - _`:RivTodoPrior` : Change Todo Priorties
 
-The following options are recognized:
+    **Normal,Insert** :	<C-E>ep
 
-``file`` : string (newlines removed)
-    The local filesystem path of a raw data file to be included.
+  - _`:RivTodoAsk` : Show the todo group list
 
-``url`` : string (whitespace removed)
-    An Internet URL reference to a raw data file to be included.
+    **Normal,Insert** :	<C-E>e`
 
-``encoding`` : name of text encoding
-    The text encoding of the external raw data (file or URL).
-    Defaults to the document's encoding (if specified).
+  - _`:RivTodoType1` : Change to group 1
 
-.. _"raw" role: roles.html#raw
+    **Normal,Insert** :	<C-E>e1
 
+  - _`:RivTodoType2` : Change to group 2
 
-.. _classes:
+    **Normal,Insert** :	<C-E>e2
 
-Class
-=====
+  - _`:RivTodoType3` : Change to group 3
 
-:Directive Type: "class"
-:Doctree Element: pending_
-:Directive Arguments: One or more, required (class names / attribute
-                      values).
-:Directive Options: None.
-:Directive Content: Optional.  If present, it is interpreted as body
-                    elements.
+    **Normal,Insert** :	<C-E>e3
 
-The "class" directive sets the `"classes"`_ attribute value on its content
-or on the first immediately following non-comment element [#]_.  For
-details of the "classes" attribute, see `its entry`__ in `The Docutils
-Document Tree`_.
+  - _`:RivTodoType4` : Change to group 4
 
-The directive argument consists of one or more space-separated class
-names. The names are transformed to conform to the regular expression
-``[a-z](-?[a-z0-9]+)*`` by converting
+    **Normal,Insert** :	<C-E>e4
 
-* alphabetic characters to lowercase,
-* accented characters to the base character,
-* non-alphanumeric characters to hyphens,
-* consecutive hyphens into one hyphen.
+  - _`:RivTodoUpdateCache` : Update Todo cache
 
-For example "Rot-Gelb.Blau GrÃ¼n:+2008" becomes "rot-gelb-blau grun-2008".
-(For the rationale_, see below.)
+    **Normal** :	<C-E>uc
 
-__ ../doctree.html#classes
++ **Edit**
 
-Examples::
+  - _`:RivCreateLink` : Create Link based on current word
 
-    .. class:: special
+    **Normal,Insert** :	<C-E>ck
 
-    This is a "special" paragraph.
+  - _`:RivCreateFoot` : Create Footnote
 
-    .. class:: exceptional remarkable
+    **Normal,Insert** :	<C-E>cf
 
-    An Exceptional Section
-    ======================
+  - _`:RivCreateDate` : Insert Current Date
 
-    This is an ordinary paragraph.
+    **Normal,Insert** :	<C-E>cdd
 
-    .. class:: multiple
+  - _`:RivCreateTime` : Insert Current time
 
-       First paragraph.
+    **Normal,Insert** :	<C-E>cdt
 
-       Second paragraph.
+  - _`:RivCreateContent` : Insert Content Table
 
-The text above is parsed and transformed into this doctree fragment::
+    **Normal** :	<C-E>cc
 
-    <paragraph classes="special">
-        This is a "special" paragraph.
-    <section classes="exceptional remarkable">
-        <title>
-            An Exceptional Section
-        <paragraph>
-            This is an ordinary paragraph.
-        <paragraph classes="multiple">
-            First paragraph.
-        <paragraph classes="multiple">
-            Second paragraph.
+  - _`:RivCreateEmphasis` : Emphasis
 
-.. [#] To set a "classes" attribute value on a block quote, the
-   "class" directive must be followed by an empty comment::
+    **Normal,Insert** :	<C-E>ce
 
-       .. class:: highlights
-       ..
+  - _`:RivCreateStrong` : Strong
 
-           Block quote text.
+    **Normal,Insert** :	<C-E>cs
 
-   Without the empty comment, the indented text would be interpreted as the
-   "class" directive's content, and the classes would be applied to each
-   element (paragraph, in this case) individually, instead of to the block
-   quote as a whole.
+  - _`:RivCreateInterpreted` : Interpreted
 
-.. _rationale:
+    **Normal,Insert** :	<C-E>ci
 
-.. topic:: Rationale for "classes" Attribute Value Conversion
+  - _`:RivCreateLiteralInline` : LiteralInline
 
+    **Normal,Insert** :	<C-E>cl
 
-    Docutils identifiers are converted to conform to the regular
-    expression ``[a-z](-?[a-z0-9]+)*``.  For HTML + CSS compatibility,
-    identifiers (the "classes" and "id" attributes) should have no
-    underscores, colons, or periods.  Hyphens may be used.
+  - _`:RivCreateLiteralBlock` : LiteralBlock
 
-    - The `HTML 4.01 spec`_ defines identifiers based on SGML tokens:
+    **Normal,Insert** :	<C-E>cb
 
-          ID and NAME tokens must begin with a letter ([A-Za-z]) and
-          may be followed by any number of letters, digits ([0-9]),
-          hyphens ("-"), underscores ("_"), colons (":"), and periods
-          (".").
+  - _`:RivCreateHyperLink` : HyperLink
 
-    - The `CSS1 spec`_ defines identifiers based on the "name" token
-      ("flex" tokenizer notation below; "latin1" and "escape" 8-bit
-      characters have been replaced with XML entities)::
+    **Normal,Insert** :	<C-E>ch
 
-          unicode     \\[0-9a-f]{1,4}
-          latin1      [&iexcl;-&yuml;]
-          escape      {unicode}|\\[ -~&iexcl;-&yuml;]
-          nmchar      [-A-Za-z0-9]|{latin1}|{escape}
-          name        {nmchar}+
+  - _`:RivCreateTransition` : Transition
 
-    The CSS rule does not include underscores ("_"), colons (":"), or
-    periods ("."), therefore "classes" and "id" attributes should not
-    contain these characters.  Combined with HTML's requirements (the
-    first character must be a letter; no "unicode", "latin1", or
-    "escape" characters), this results in the regular expression
-    ``[A-Za-z][-A-Za-z0-9]*``. Docutils adds a normalisation by
-    downcasing and merge of consecutive hyphens.
+    **Normal,Insert** :	<C-E>cr
 
-    .. _HTML 4.01 spec: http://www.w3.org/TR/html401/
-    .. _CSS1 spec: http://www.w3.org/TR/REC-CSS1
+  - _`:RivCreateExplicitMark` : ExplicitMark
 
+    **Normal,Insert** :	<C-E>cm
 
-.. _role:
+  - _`:RivDeleteFile` : Delete Current File
 
-Custom Interpreted Text Roles
-=============================
+    **Normal** :	<C-E>df
 
-:Directive Type: "role"
-:Doctree Element: None; affects subsequent parsing.
-:Directive Arguments: Two; one required (new role name), one optional
-                      (base role name, in parentheses).
-:Directive Options: Possible (depends on base role).
-:Directive Content: depends on base role.
++ **Miscs**
 
-(New in Docutils 0.3.2)
+  - _`:Riv2HtmlFile` : Convert to html
 
-The "role" directive dynamically creates a custom interpreted text
-role and registers it with the parser.  This means that after
-declaring a role like this::
+    **Normal** :	<C-E>2hf
 
-    .. role:: custom
+  - _`:Riv2HtmlAndBrowse` : Convert to html and browse current file
 
-the document may use the new "custom" role::
+    **Normal** :	<C-E>2hh
 
-    An example of using :custom:`interpreted text`
+  - _`:Riv2HtmlProject` : Convert project to html
 
-This will be parsed into the following document tree fragment::
+    **Normal** :	<C-E>2hp
 
-    <paragraph>
-        An example of using
-        <inline classes="custom">
-            interpreted text
+  - _`:Riv2Odt` : Convert to odt
 
-The role must be declared in a document before it can be used.
+    **Normal** :	<C-E>2oo
 
-The new role may be based on an existing role, specified as a second
-argument in parentheses (whitespace optional)::
+  - _`:Riv2S5` : Convert to S5
 
-    .. role:: custom(emphasis)
+    **Normal** :	<C-E>2ss
 
-    :custom:`text`
+  - _`:Riv2Xml` : Convert to Xml
 
-The parsed result is as follows::
+    **Normal** :	<C-E>2xx
 
-    <paragraph>
-        <emphasis classes="custom">
-            text
+  - _`:Riv2Latex` : Convert to Latex
 
-A special case is the `"raw" role`_: derived roles enable
-inline `raw data pass-through`_, e.g.::
+    **Normal** :	<C-E>2ll
 
-   .. role:: raw-role(raw)
-      :format: html latex
+  - _`:Riv2Pdf` : Convert to Pdf
 
-   :raw-role:`raw text`
+    **Normal** :	<C-E>2pp
 
-If no base role is explicitly specified, a generic custom role is
-automatically used.  Subsequent interpreted text will produce an
-"inline" element with a `"classes"`_ attribute, as in the first example
-above.
+  - _`:Riv2BuildPath` : Show Build Path of the project
 
-With most roles, the ":class:" option can be used to set a "classes"
-attribute that is different from the role name.  For example::
+    **Normal** :	<C-E>2b
 
-    .. role:: custom
-       :class: special
+  - _`:RivReload` : Force reload Riv and Current Document
 
-    :custom:`interpreted text`
+    **Normal** :	<C-E>t`
 
-This is the parsed result::
+  - _`:RivTestFold0` : Test folding time
 
-    <paragraph>
-        <inline classes="special">
-            interpreted text
+    **Normal** :	<C-E>t1
 
-.. _role class:
+  - _`:RivTestFold1` : Test folding time and foldlevel
 
-The following option is recognized by the "role" directive for most
-base roles:
+    **Normal** :	<C-E>t2
 
-``class`` : text
-    Set the `"classes"`_ attribute value on the element produced
-    (``inline``, or element associated with a base class) when the
-    custom interpreted text role is used.  If no directive options are
-    specified, a "class" option with the directive argument (role
-    name) as the value is implied.  See the class_ directive above.
+  - _`:RivTestTest` : Test the test
 
-Specific base roles may support other options and/or directive
-content.  See the `reStructuredText Interpreted Text Roles`_ document
-for details.
+    **Normal** :	<C-E>t4
 
-.. _reStructuredText Interpreted Text Roles: roles.html
+  - _`:RivTestObj` : Show Test object
 
+    **Normal** :	<C-E>t3
 
-.. _default-role:
+  - _`:RivSuperBackSpace` : Super Backspace
 
-Setting the Default Interpreted Text Role
-=========================================
+    **Insert** :	<C-E>mq,<BS>
 
-:Directive Type: "default-role"
-:Doctree Element: None; affects subsequent parsing.
-:Directive Arguments: One, optional (new default role name).
-:Directive Options: None.
-:Directive Content: None.
+  - _`:RivSuperTab` : Super Tab
 
-(New in Docutils 0.3.10)
+    **Insert** :	<C-E>me,<Tab>
 
-The "default-role" directive sets the default interpreted text role,
-the role that is used for interpreted text without an explicit role.
-For example, after setting the default role like this::
+  - _`:RivSuperSTab` : Super Shift Tab
 
-    .. default-role:: subscript
+    **Insert** :	<C-E>mw,<S-Tab>
 
-any subsequent use of implicit-role interpreted text in the document
-will use the "subscript" role::
+  - _`:RivSuperEnter` : Super Enter
 
-    An example of a `default` role.
+    **Normal,Insert** :	<C-E>mm,<Enter>,<KEnter>
 
-This will be parsed into the following document tree fragment::
+  - _`:RivSuperCEnter` : Super Ctrl Enter
 
-    <paragraph>
-        An example of a
-        <subscript>
-            default
-         role.
+    **Normal,Insert** :	<C-E>mj,<C-Enter>,<C-KEnter>
 
-Custom roles may be used (see the "role_" directive above), but it
-must have been declared in a document before it can be set as the
-default role.  See the `reStructuredText Interpreted Text Roles`_
-document for details of built-in roles.
+  - _`:RivSuperSEnter` : Super Shift Enter
 
-The directive may be used without an argument to restore the initial
-default interpreted text role, which is application-dependent.  The
-initial default interpreted text role of the standard reStructuredText
-parser is "title-reference".
+    **Normal,Insert** :	<C-E>mk,<S-Enter>,<S-KEnter>
 
+  - _`:RivSuperMEnter` : Super Alt Enter
 
-Metadata Document Title
-=======================
+    **Normal,Insert** :	<C-E>mh,<C-S-Enter>,<M-Enter>,<C-S-KEnter>,<M-KEnter>
 
-:Directive Type: "title"
-:Doctree Element: None.
-:Directive Arguments: 1, required (the title text).
-:Directive Options: None.
-:Directive Content: None.
+  - _`:RivHelpTodo` : Show Todo Helper
 
-The "title" directive specifies the document title as metadata, which
-does not become part of the document body.  It overrides a
-document-supplied title.  For example, in HTML output the metadata
-document title appears in the title bar of the browser window.
+    **Normal** :	<C-E>ht,<C-E><C-h><C-t>
 
+  - _`:RivHelpFile` : Show File Helper
 
-Restructuredtext-Test-Directive
-===============================
+    **Normal** :	<C-E>hf,<C-E><C-h><C-f>
 
-:Directive Type: "restructuredtext-test-directive"
-:Doctree Element: system_warning
-:Directive Arguments: None.
-:Directive Options: None.
-:Directive Content: Interpreted as a literal block.
+  - _`:RivHelpSection` : Show Section Helper
 
-This directive is provided for test purposes only.  (Nobody is
-expected to type in a name *that* long!)  It is converted into a
-level-1 (info) system message showing the directive data, possibly
-followed by a literal block containing the rest of the directive
-block.
+    **Normal** :	<C-E>hs
 
---------------
-Common Options
---------------
+  - _`:RivVimTest` : Run doctest for Vim Script
 
-Most of the directives that generate doctree elements support the following
-options:
+  - _`:RivIntro` : Show Riv Intro
 
-_`:class:` : text
-    Set a `"classes"`_ attribute value on the doctree element generated by
-    the directive. See also the class_ directive.
+  - _`:RivInstruction` : Show Riv Instruction
 
-_`:name:` : text
-    Add `text` to the `"names"`_ attribute of the doctree element generated
-    by the directive. This allows `hyperlink references`_ to the element
-    using `text` as `reference name`_.
+  - _`:RivQuickStart` : Show Riv QuickStart
 
-    Specifying the `name` option of a directive, e.g., ::
+  - _`:RivPrimer` : Show RST Primer
 
-      .. image:: bild.png
-         :name: my picture
+  - _`:RivCheatSheet` : Show RST CheatSheet
 
-    is a concise syntax alternative to preceding it with a `hyperlink
-    target`_ ::
+  - _`:RivSpecification` : Show RST Specification
 
-      .. _my picture:
+  - _`:RivGetLatest` : Show Get Latest Info
 
-      .. image:: bild.png
 
-    New in Docutils 0.8.
+Options
+-------
 
++-------------------------------+----------------------------------------------------------+
+| **Name**                      | **Description**                                          |
++-------------------------------+----------------------------------------------------------+
+| **Main**                      |                                                          |
++-------------------------------+----------------------------------------------------------+
+| _`g:riv_default`              | The dictionary contain all riv runtime variables.        |
+|                               |                                                          |
+| {...}                         |                                                          |
++-------------------------------+----------------------------------------------------------+
+| _`g:riv_projects`             | The list contain your project's settings.                |
+|                               |                                                          |
+| []                            | Defaults are::                                           |
+|                               |                                                          |
+|                               |   'path'               : '~/Documents/Riv'               |
+|                               |   'build_path'         : '_build'                        |
+|                               |   'scratch_path'       : 'Scratch'                       |
+|                               |   'source_suffix'      : `g:riv_source_suffix`_          |
+|                               |   'master_doc'         : `g:riv_master_doc`_             |
++-------------------------------+----------------------------------------------------------+
+| Commands_                     |                                                          |
++-------------------------------+----------------------------------------------------------+
+| _`g:riv_global_leader`        | Leader map for Riv global mapping.                       |
+|                               |                                                          |
+| '<C-E>'                       |                                                          |
++-------------------------------+----------------------------------------------------------+
+| File_                         |                                                          |
++-------------------------------+----------------------------------------------------------+
+| _`g:riv_master_doc`           | The master rst document for each directory in project.   |
+|                               |                                                          |
+| 'index'                       | You can set it for each project.                         |
++-------------------------------+----------------------------------------------------------+
+| _`g:riv_source_suffix`        | The suffix of rst document.                              |
+|                               |                                                          |
+| '.rst'                        | You can set it for each project.                         |
+|                               |                                                          |
+|                               | Also for all files with the suffix,                      |
+|                               | filetype will be set to 'rst'                            |
++-------------------------------+----------------------------------------------------------+
+| _`g:riv_file_link_ext`        | The file link with these extension will be recognized.   |
+|                               |                                                          |
+| 'vim,cpp,c,py,rb,lua,pl'      | These files will be copied when converting a porject.    |
+|                               |                                                          |
+|                               | These files along with ,'rst,txt' and                    |
+|                               | source_suffixs used in your project will                 |
+|                               | be highlighted.                                          |
++-------------------------------+----------------------------------------------------------+
+| _`g:riv_open_link_location`   | The file link with default extension will be recognized. |
+| 1                             | These files will be opened when open it's link reference |
+|                               |                                                          |
+|                               | when set to 0 , will just jump to the link location.     |
+|                               |                                                          |
+|                               | when set to 1, will open exist files, relative file      |
+|                               | with  `g:riv_file_link_ext`_ and links                   |
+|                               |                                                          |
++-------------------------------+----------------------------------------------------------+
+| _`g:riv_file_ext_link_hl`     | Syntax highlighting for file with extensions             |
+|                               | in `g:riv_file_link_ext`_.                               |
+| 1                             |                                                          |
++-------------------------------+----------------------------------------------------------+
+| _`g:riv_file_link_invalid_hl` | Cursor Highlight Group for non-exists file link.         |
+|                               |                                                          |
+| 'ErrorMsg'                    |                                                          |
++-------------------------------+----------------------------------------------------------+
+| _`g:riv_file_link_style`      | The file link style.                                     |
+|                               |                                                          |
+| 1                             | - 1:``MoinMoin`` style::                                 |
+|                               |                                                          |
+|                               |    [[xxx]] => xxx.rst                                    |
+|                               |    [[xxx/]] => xxx/index.rst                             |
+|                               |    [[/xxx]] => DOC_ROOT/xxx.rst                          |
+|                               |    [[xxx.vim]] => xxx.vim                                |
+|                               |    ('vim' is in `g:riv_file_link_ext`_)                  |
+|                               |    [[~/xxx/xxx.rst]] => ~/xxx/xxx.rst                    |
+|                               |                                                          |
+|                               | - 2: ``Sphinx`` style::                                  |
+|                               |                                                          |
+|                               |     :doc:`xxx` => xxx.rst                                |
+|                               |     :doc:`xxx/index`  => xxx/index.rst                   |
+|                               |                                                          |
+|                               |     :download:`xxx.py` => xxx.py                         |
++-------------------------------+----------------------------------------------------------+
 
-.. _reference name: restructuredtext.html#reference-names
-.. _hyperlink target: restructuredtext.html#hyperlink-targets
-.. _hyperlink references: restructuredtext.html#hyperlink-references
-.. _"classes": ../doctree.html#classes
-.. _"names": ../doctree.html#names
-.. _admonition: ../doctree.html#admonition
-.. _block_quote: ../doctree.html#block-quote
-.. _caption: ../doctree.html#caption
-.. _compound: ../doctree.html#compound
-.. _container: ../doctree.html#container
-.. _decoration: ../doctree.html#decoration
-.. _figure: ../doctree.html#figure
-.. _footnote: ../doctree.html#footnote
-.. _footnote_reference: ../doctree.html#footnote-reference
-.. _generated: ../doctree.html#generated
-.. _image: ../doctree.html#image
-.. _inline elements: ../doctree.html#inline-elements
-.. _literal_block: ../doctree.html#literal-block
-.. _legend: ../doctree.html#legend
-.. _line_block: ../doctree.html#line-block
-.. _math_block: ../doctree.html#math-block
-.. _pending: ../doctree.html#pending
-.. _raw: ../doctree.html#raw
-.. _rubric: ../doctree.html#rubric
-.. _sidebar: ../doctree.html#sidebar
-.. _table: ../doctree.html#table
-.. _title: ../doctree.html#title
-.. _topic: ../doctree.html#topic
++------------------------------------+-------------------------------------------------+
+| Syntax_                            |                                                 |
++------------------------------------+-------------------------------------------------+
+| _`g:riv_highlight_code`            | The language name                               |
+|                                    |                                                 |
+| 'lua,python,cpp,javascript,vim,sh' | is the syntax name used by vim.                 |
+|                                    |                                                 |
+|                                    | For some syntax have different name in pygments |
+|                                    | and vim,  you can use `|` to seperate it.       |
+|                                    |                                                 |
+|                                    | e.g: pygments_code_name|vim_code_name           |
++------------------------------------+-------------------------------------------------+
+
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_code_indicator`                    | Highlight the first column of code directives.         |
+|                                            |                                                        |
+| 1                                          |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_link_cursor_hl`                    | Cursor's Hover Highlighting for links.                 |
+|                                            |                                                        |
+| 1                                          |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_python_rst_hl`                     | Highlight ``DocString`` in python files                |
+|                                            |                                                        |
+| 0                                          | with rst syntax.                                       |
++--------------------------------------------+--------------------------------------------------------+
+| Todos_                                     |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_todo_levels`                       | The Todo levels for Todo-Box.                          |
+|                                            |                                                        |
+| " ,o,X"                                    | Means ``[ ]``, ``[o]``, ``[X]`` by default.            |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_todo_priorities`                   | The Todo Priorities for Todo-Items                     |
+|                                            |                                                        |
+| "ABC"                                      | Only alphabetic or digits.                             |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_todo_default_group`                | The default Todo Group for ':RivTodoToggle'            |
+|                                            |                                                        |
+| 0                                          | - 0 is the Todo-Box group.                             |
+|                                            | - 1 and other are the Todo-Keywords group.             |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_todo_datestamp`                    | The datestamp behavior for Todo-Item.                  |
+|                                            |                                                        |
+| 1                                          | - 0: no DateStamp                                      |
+|                                            | - 1: only finish datestamp                             |
+|                                            | - 2: both initial and finish datestamp                 |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_todo_keywords`                     | The Todo-Keywords groups.                              |
+|                                            |                                                        |
+| "TODO,DONE;FIXME,FIXED;START,PROCESS,STOP" | Each group is separated by ';',                        |
+|                                            | Each keyword is separated by ','.                      |
++--------------------------------------------+--------------------------------------------------------+
+|  Folding_                                  |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_disable_folding`                   | Disable Folding or not                                 |
+|                                            |                                                        |
+| 0                                          | - 0: Enable it.                                        |
+|                                            | - 1: Disable it.                                       |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_fold_blank`                        | Folding blank lines in the end of the folding lines.   |
+|                                            |                                                        |
+| 2                                          | - 0: fold one blank line, show rest.                   |
+|                                            | - 1: fold all blank lines, show one if more than one.  |
+|                                            | - 2: fold all blank lines.                             |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_fold_level`                        | Folding more structure for document.                   |
+|                                            |                                                        |
+| 3                                          | - 0: 'None'                                            |
+|                                            | - 1: 'Sections'                                        |
+|                                            | - 2: 'Sections and Lists'                              |
+|                                            | - 3: 'Sections,Lists and Blocks'.                      |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_fold_section_mark`                 | Mark to seperate the section numbers: '1.1', '1.1.1'   |
+|                                            |                                                        |
+| '.'                                        |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_fold_auto_update`                  | Auto Update folding whilst write to buffer.            |
+|                                            |                                                        |
+| 1                                          |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_auto_fold_force`                   | Reducing fold level for editing large files.           |
+|                                            |                                                        |
+| 1                                          |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_auto_fold1_lines`                  | Lines of file exceeds this will fold section only      |
+|                                            |                                                        |
+| 5000                                       |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_auto_fold2_lines`                  | Lines of file exceeds this will fold section and list  |
+|                                            |                                                        |
+| 3000                                       |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_fold_info_pos`                     | The position for fold info.                            |
+|                                            |                                                        |
+| 'right'                                    |                                                        |
+|                                            |                                                        |
+|                                            | - 'left', infos will be shown at left side.            |
+|                                            | - 'right', show infos at right side.                   |
++--------------------------------------------+--------------------------------------------------------+
+| Publish_                                   |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_web_browser`                       | The browser for browsing html and web links.           |
+|                                            |                                                        |
+| 'firefox'                                  |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_ft_browser`                        | The browser for opening files.                         |
+|                                            |                                                        |
+| UNIX:'xdg-open', windows:'start'           |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_rst2html_args`                     | Extra args for converting to html.                     |
+|                                            |                                                        |
+| ''                                         |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_rst2odt_args`                      | Extra args for converting to odt.                      |
+|                                            |                                                        |
+| ''                                         |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_rst2xml_args`                      | Extra args for converting to xml.                      |
+|                                            |                                                        |
+| ''                                         |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_rst2s5_args`                       | Extra args for converting to s5.                       |
+|                                            |                                                        |
+| ''                                         |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_rst2latex_args`                    | Extra args for converting to latex.                    |
+|                                            |                                                        |
+| ''                                         |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_temp_path`                         | The temp path for converting a file **NOT**            |
+|                                            | in a project.                                          |
+| 1                                          |                                                        |
+|                                            | - 0: put under the same directory of converting file.  |
+|                                            | - 1: put in the temp path of vim.                      |
+|                                            | - 'PATH': to the path if it's valid.                   |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_html_code_hl_style`                | The code highlight style for html.                     |
+|                                            |                                                        |
+| 'default'                                  | - 'default', 'emacs', or 'friendly':                   |
+|                                            |   use pygments_'s relevant built-in style.             |
+|                                            | - 'FULL_PATH': use your own style sheet in path.       |
++--------------------------------------------+--------------------------------------------------------+
+| Insert_                                    |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_disable_indent`                    | Set to 1 to use vim's default indent expr function.    |
+|                                            | default is 0.                                          |
+| 0                                          |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_i_tab_pum_next`                    | Use ``<Tab>`` to act as ``<C-N>`` in insert mode when  |
+|                                            | there is a popup menu.                                 |
+| 1                                          |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_i_tab_user_cmd`                    | User command to hook ``<Tab>`` in insert mode.         |
+|                                            |                                                        |
+| ''                                         | let g:riv_i_tab_user_cmd =                             |
+|                                            | "\<c-g>u\<c-r>=snipMate#TriggerSnippet()\<cr>"         |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_i_stab_user_cmd`                   | User command to hook ``<S-Tab>`` in insert mode.       |
+|                                            |                                                        |
+| ''                                         |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_ignored_imaps`                     | Use to disable mapping in insert mode.                 |
+|                                            |                                                        |
+| ''                                         | ``let g:riv_ignored_imaps = "<Tab>,<S-Tab>"``          |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_ignored_nmaps`                     | Use to disable mapping in normal mode.                 |
+|                                            |                                                        |
+| ''                                         | ``let g:riv_ignored_nmaps = "<Tab>,<S-Tab>"``          |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_ignored_vmaps`                     | Use to disable mapping in visual mode.                 |
+|                                            |                                                        |
+| ''                                         | ``let g:riv_ignored_vmaps = "<Tab>,<S-Tab>"``          |
++--------------------------------------------+--------------------------------------------------------+
+| **Miscs**                                  |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_create_link_pos`                   | Link Target's position when created.                   |
+|                                            |                                                        |
+| '$'                                        | - '.' : below current line.                            |
+|                                            | - '$' : append at end of file.                         |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_month_names`                       | Month Names for Scratch Index                          |
+|                                            |                                                        |
+| 'January,February,March,April,             |                                                        |
+| May,June,July,August,September,            |                                                        |
+| October,November,December'                 |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_section_levels`                    | The section line punctuations for section title.       |
+|                                            |                                                        |
+| '=-~"''`'                                  | **NOTE**                                               |
+|                                            | Use ``''`` to escape ``'`` in literal-quote ``'xxx'``. |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_content_format`                    | The format for content table.                          |
+|                                            |                                                        |
+| '%i%l%n %t'                                | - %i is the indent of each line                        |
+|                                            | - %l is the list symbol '+'                            |
+|                                            | - %n is the section number                             |
+|                                            | - %t is the section title                              |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_fuzzy_help`                        | Fuzzy searching in helper.                             |
+|                                            |                                                        |
+| 0                                          |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_auto_format_table`                 | Auto formating table when leave Insert Mode            |
+|                                            |                                                        |
+| 1                                          |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_auto_rst2html`                     | Auto Converting rst to html after writing.             |
+|                                            | file should in project.                                |
+|                                            |                                                        |
+| 0                                          |                                                        |
+|                                            |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+| _`g:riv_default_path`                      | Default path for your project.                         |
+|                                            |                                                        |
+| '~/Documents/Riv'                          |                                                        |
++--------------------------------------------+--------------------------------------------------------+
+
 
 
 
-..
-   Local Variables:
-   mode: indented-text
-   indent-tabs-mode: nil
-   sentence-end-double-space: t
-   fill-column: 70
-   End:
+.. _Sphinx_role_doc: http://sphinx.pocoo.org/markup/inline.html#role-doc
+.. _Org-Mode: http://orgmode.org/
+.. _reStructuredText: http://docutils.sourceforge.net/rst.html
+.. _Syntastic: https://github.com/scrooloose/syntastic
+.. _Vundle: https://www.github.com/gmarik/vundle
+.. _docutils: http://docutils.sourceforge.net/
+.. _pygments: http://pygments.org/
+.. _Quickstart With Riv:
+   https://github.com/Rykka/riv.vim/blob/master/doc/riv_quickstart.rst
+.. _A ReStructuredText Primer: http://docutils.sourceforge.net/docs/user/rst/quickstart.html
+.. _Quick reStructuredText: http://docutils.sourceforge.net/docs/user/rst/quickref.html
+.. _Grid tables: http://docutils.sourceforge.net/docs/ref/rst/restructuredtext.html#grid-tables
+.. _Simple Tables: http://docutils.sourceforge.net/docs/ref/rst/restructuredtext.html#simple-tables
 
+.. _reStructuredText Specification: http://docutils.sourceforge.net/docs/ref/rst/restructuredtext.html
+.. _reStructuredText cheatsheet: http://docutils.sourceforge.net/docs/user/rst/cheatsheet.txt
+.. _Sphinx Home: http://sphinx.pocoo.org/
+.. _QuickStart: http://www.youtube.com/watch?v=sgSz2J1NVJ8
+.. _``xxx.rst: ``xxx.rst_
